@@ -134,6 +134,7 @@
     .faq-item:hover { border-color: var(--teal); box-shadow: 0 8px 20px -8px rgba(0, 201, 167, 0.15); transform: translateY(-1px); }
     .faq-item.open { border-color: var(--teal); box-shadow: 0 12px 28px -10px rgba(0, 201, 167, 0.18); }
 
+    .faq-h3 { margin: 0; font: inherit; }
     .faq-btn {
       width: 100%; padding: 20px 24px; text-align: left; background: none; border: none; outline: none;
       display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; cursor: pointer; font-family: inherit;
@@ -341,15 +342,13 @@
   <section class="faq-hero">
     <div class="container">
       <span class="section-eyebrow">Your questions answered</span>
-      <h1>Frequently Asked Questions</h1>
-      <p class="faq-hero-desc">
-        Every question Indian IT/SaaS companies, ecommerce exporters, and manufacturing business owners ask before going global — answered with real depth. Structured for Google Featured Snippets and AI-generated answers.
-      </p>
+      <h1>Questions Indian founders ask before going global</h1>
+      <p class="faq-hero-desc">Answers on finding distributors, choosing a market model, vetting partners, warehouses, buying a business and fees.</p>
 
       <div class="search-wrapper">
         <div class="search-inner">
           <span class="search-icon">🔍</span>
-          <input type="text" id="faqSearch" class="search-input" placeholder="Search questions, keywords, taxes, Stripe, LLC... ">
+          <input type="text" id="faqSearch" class="search-input" placeholder="Search: distributor, fees, warehouse, Amazon...">
           <button id="clearSearch" class="clear-search" style="display: none;">✕</button>
         </div>
         <div id="searchStats" class="search-stats">Type text to find matching questions...</div>
@@ -361,24 +360,7 @@
   <div class="filter-wrapper">
     <div class="container">
       <div class="filter-tabs" id="filterTabs">
-        <button class="filter-tab active" data-category="all">
-          All Questions <span class="filter-badge" id="badge-all">17</span>
-        </button>
-        <button class="filter-tab" data-category="fundamentals">
-          Fundamentals <span class="filter-badge" id="badge-fundamentals">3</span>
-        </button>
-        <button class="filter-tab" data-category="saas">
-          IT &amp; SaaS <span class="filter-badge" id="badge-saas">5</span>
-        </button>
-        <button class="filter-tab" data-category="ecommerce">
-          Ecommerce Exporters <span class="filter-badge" id="badge-ecommerce">5</span>
-        </button>
-        <button class="filter-tab" data-category="setup">
-          Company Setup <span class="filter-badge" id="badge-setup">3</span>
-        </button>
-        <button class="filter-tab" data-category="tax">
-          Tax &amp; Compliance <span class="filter-badge" id="badge-tax">3</span>
-        </button>
+        <!-- faq:tabs -->
       </div>
     </div>
   </div>
@@ -387,330 +369,7 @@
   <section class="faq-layout">
     <div class="container container-sm">
 
-      <!-- Category 1: Fundamentals -->
-      <div class="faq-category-section" data-category="fundamentals">
-        <h3 class="faq-category-header">🌎 Global Expansion Fundamentals</h3>
-        <div class="faq-container">
-
-          <div class="faq-item" data-id="fundamentals-1">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">How to expand a business internationally from India?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>International expansion from India follows five core steps: (1) Market selection — choose based on demand, competition, entry cost, and strategic fit; (2) Legal structure — register an appropriate foreign entity (LLC in USA, Ltd in UK, Free Zone in UAE); (3) Banking — open a local corporate bank account; (4) Tax and compliance registration — VAT/GST, EIN, annual compliance calendar; (5) Market entry — find local distributors, agents, or buyers. Connect Ventures handles all five through the 5C framework across 50+ countries.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> how to go global from India | international expansion India | expand business overseas India
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item" data-id="fundamentals-2">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">What is the best first country for Indian businesses to expand to?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>The best first market depends on your industry: USA for IT/SaaS, FMCG, pharma, ecommerce; UAE/Dubai for trading, FMCG, and a 0% tax regional hub; UK for professional services and education; Singapore for ASEAN market entry; Canada for tech startups seeking PR. Connect Ventures advises on market selection based on real data from 1,000+ client cases.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> best country to expand from India | first international market India | which country for Indian business
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item" data-id="fundamentals-3">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">What is the difference between Connect Ventures and Comply Globally?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>Connect Ventures, led by Chairman Dr. Anil Gupta, delivers the full 5C framework. Comply Globally (complyglobally.com) is our globalization partner, focused on compliance, logistics, 3PL, HR/EOR, and customs. Together they serve 1,000+ clients in 50+ countries through one coordinated team.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> Connect Ventures vs Comply Globally | globalization partner | relationship
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Category 2: SaaS & IT -->
-      <div class="faq-category-section" data-category="saas">
-        <h3 class="faq-category-header">💻 For IT &amp; SaaS Companies Going Global</h3>
-        <div class="faq-container">
-
-          <div class="faq-item" data-id="saas-1">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">Do I need a US company to accept Stripe or PayPal payments from American customers?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>Technically no — Indian companies can use Stripe or PayPal internationally. However, a US LLC dramatically improves reliability: US customers trust a US entity more, Stripe US has lower fees and higher limits, and a US LLC gives you a Mercury/Relay USD bank account for clean fund receipt. Connect Ventures sets up a Wyoming LLC for Indian SaaS companies in 7–14 business days — entirely remotely.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> Stripe for Indian companies | US LLC for SaaS India | PayPal US account India | Stripe India company
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item" data-id="saas-2">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">How do I make my Indian SaaS product GDPR-compliant for EU customers?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>GDPR applies to any company processing EU citizens data, regardless of where the company is based. Key steps: (1) appoint an EU Representative under Article 27; (2) sign Data Processing Agreements with EU customers; (3) establish lawful basis for processing; (4) implement data subject rights; (5) use Standard Contractual Clauses (SCCs) for data stored outside the EEA. Connect Ventures provides EU Representative appointment and complete GDPR compliance advisory.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> GDPR compliance Indian SaaS | EU data protection India | Article 27 EU Representative India | GDPR India
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item" data-id="saas-3">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">How do Indian SaaS companies handle US sales tax?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>Once your annual US sales in a state exceed $100,000 or 200 transactions, you must collect and remit that state sales tax (post Wayfair 2018). SaaS treatment varies: NY, TX, OH tax SaaS; FL and IL generally exempt it. Amazon and marketplace facilitators handle sales tax on their platforms. Connect Ventures monitors nexus thresholds for all SaaS clients.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> US sales tax SaaS India | SaaS nexus India | economic nexus SaaS | Wayfair ruling SaaS India
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item" data-id="saas-4">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">What US entity type suits an Indian IT company seeking VC funding?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>For US VC funding, a Delaware C-Corporation is the industry standard — required by most VCs, Y Combinator, and institutional investors. C-Corps face 21% federal corporate tax and higher compliance costs. For SaaS companies without US VC plans, a Wyoming LLC is simpler, cheaper, and equally functional. Connect Ventures advises on the right structure for your funding roadmap.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> Delaware C-Corp SaaS India | US company VC funding India | Y Combinator Indian startup | Delaware vs Wyoming India
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item" data-id="saas-5">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">Can an Indian company hire US developers without a US entity (EOR)?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>Yes. Use an Employer of Record (EOR) — Connect Ventures acts as the legal US employer, handling payroll, employment contracts, benefits, and tax compliance, while you direct the work. Cost: typically $500–$1,500/month per employee above salary. Best for 1–5 US hires before committing to full US HR infrastructure.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> hire US employees Indian company | EOR service USA India | employer of record India | US payroll Indian company
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Category 3: Ecommerce -->
-      <div class="faq-category-section" data-category="ecommerce">
-        <h3 class="faq-category-header">📦 For Ecommerce Exporters (Amazon FBA, Walmart, Joom)</h3>
-        <div class="faq-container">
-
-          <div class="faq-item" data-id="ecommerce-1">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">Do I need a US company to sell on Amazon.com from India?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>You can create an Amazon international seller account without a US entity. However, a US LLC is strongly recommended: Amazon requires a US bank account for seller payouts; Amazon Brand Registry requires a US trademark; and a US LLC can be its own IOR, eliminating recurring IOR fees on every FBA shipment. Connect Ventures offers an Amazon FBA startup package: LLC + bank + trademark + IOR.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> sell on Amazon USA India | Amazon FBA India setup | US LLC Amazon seller India | Amazon seller account India
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item" data-id="ecommerce-2">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">What is IOR for Amazon FBA and how does it work for Indian sellers?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>An IOR (Importer of Record) is the entity legally responsible for US customs clearance. Without a US entity, Indian FBA sellers need an IOR partner for every shipment. Connect Ventures provides IOR through 15–20 vetted US partners. Fee: 2–5% of CIF. High-volume sellers (annual shipments above $150,000) typically save more by forming a US LLC as their own IOR.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> IOR Amazon FBA India | Importer of Record Amazon India | Amazon FBA customs India | IOR service India
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item" data-id="ecommerce-3">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">How do I get Amazon Brand Registry from India?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>Amazon Brand Registry for Amazon.com requires an active USPTO trademark application or registration — specifically a word mark or image mark. Connect Ventures registers US trademarks via Madrid Protocol from India (8–12 months processing). Brand Registry can be enrolled once your trademark is confirmed pending. Start your trademark before your first Amazon product launch.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> Amazon Brand Registry India | USPTO trademark India | Madrid Protocol Amazon India | trademark Amazon India
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item" data-id="ecommerce-4">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">Can Indian sellers list on Walmart Marketplace and Joom?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>Walmart Marketplace requires a US business address, US bank account, and US business registration — a US LLC is effectively mandatory for Indian sellers. Joom (Latvia) allows Indian sellers without a European entity but EU VAT registration is needed above thresholds. eBay is most accessible for Indian sellers. Connect Ventures handles all platform setups.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> Walmart Marketplace India sellers | Joom India seller | eBay India USA | sell Walmart from India
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item" data-id="ecommerce-5">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">Does Amazon collect sales tax for Indian FBA sellers?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>Yes — Amazon is a marketplace facilitator in all US states with sales tax and collects/remits automatically on behalf of FBA sellers. You generally do not need to register for state sales tax on Amazon-facilitated sales. However, if you also sell through your own website, independent nexus rules may apply.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> Amazon sales tax India sellers | marketplace facilitator sales tax | FBA tax India | Amazon remit tax
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Category 4: Setup -->
-      <div class="faq-category-section" data-category="setup">
-        <h3 class="faq-category-header">🏢 Company Incorporation &amp; Structure</h3>
-        <div class="faq-container">
-
-          <div class="faq-item" data-id="setup-1">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">Can an Indian company incorporate in the USA without travel or a US visa?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>Yes — 100% remotely. No visa, no travel, no SSN required. The entire process is online: state filing (1–5 days), EIN by phone (+1 267-941-1099), FinCEN BOI report online, Mercury/Relay bank account via email. Total: 7–14 business days. Connect Ventures handles all steps for a fixed fee.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> register company USA from India | US LLC without travel | LLC India no visa | company registration USA remotely
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item" data-id="setup-2">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">How much does it cost to incorporate a US company from India?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>Wyoming LLC: $100 state fee + $62/year. Delaware LLC: $90 + $300/year. Professional service fees for complete setup (entity, EIN, registered agent, operating agreement, FinCEN BOI, banking guidance): ₹30,000–₹80,000. Annual compliance (Form 5472 filing + secretarial): additional. Contact Connect Ventures for a fixed-fee quote.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> cost US company registration India | Wyoming LLC cost India | Delaware LLC price India | US company formation cost
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item" data-id="setup-3">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">What is UAE Free Zone vs Mainland for Indian businesses?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>Free Zone: 100% foreign ownership, lower cost (AED 10,000–50,000), virtual office permitted, but can only trade directly with UAE market via a distributor. Best for international trade, services, e-commerce. Mainland: Direct UAE market access, physical office required, higher cost. For most Indian businesses using UAE as a regional hub, DMCC Free Zone is the recommended starting point.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> UAE Free Zone vs Mainland India | Dubai company setup India | DMCC registration India | UAE business India
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Category 5: Tax -->
-      <div class="faq-category-section" data-category="tax">
-        <h3 class="faq-category-header">⚖️ Tax &amp; Compliance</h3>
-        <div class="faq-container">
-
-          <div class="faq-item" data-id="tax-1">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">What is DTAA and how does it benefit Indian businesses?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>DTAA (Double Taxation Avoidance Agreement) prevents the same income being taxed in both India and the destination country. For USA: dividends taxed at 15% (reduced from 30%); interest at 15%; royalties at 15%. To claim DTAA: get Tax Residency Certificate (TRC) from Indian IT dept, file Form 10F, provide to foreign payer. Connect Ventures handles TRC applications and DTAA benefit planning.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> DTAA India USA | double taxation India | how to avoid double tax India | DTAA benefits India
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item" data-id="tax-2">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">What is Form 5472 and what is the penalty for not filing?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>Form 5472 is an IRS annual information return for foreign-owned US single-member LLCs. Reports all transactions between foreign owner and LLC. Due April 15 (September 15 with extension). Penalty for non-filing: $25,000 per form per year — automatically assessed, no warning. This is the most dangerous compliance trap for Indian-owned US entities. Connect Ventures includes Form 5472 in all annual compliance packages.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> Form 5472 India | foreign owned LLC US tax | IRS Form 5472 penalty $25000 | US LLC compliance India
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item" data-id="tax-3">
-            <button class="faq-btn" aria-expanded="false">
-              <span class="faq-q-text">Is GST applicable on services exported from India to foreign clients?</span>
-              <span class="faq-icon-holder">+</span>
-            </button>
-            <div class="faq-content-wrapper">
-              <div class="faq-content">
-                <p>SaaS and professional services exported from India to foreign clients are zero-rated under GST — provided payment is received in foreign currency and services are provided to persons outside India. The exporter should file an LUT (Letter of Undertaking) with the GST department to export without paying GST. Maintain export documentation: invoice, bank remittance evidence, and contract.</p>
-                <div class="faq-kw">
-                  <span>Also searched:</span> GST export services India | GST SaaS export India | zero-rated services India GST | LUT GST India export
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
+      <!-- faq:list -->
 
       <!-- No Results Layout -->
       <div id="noResults" class="no-results">
@@ -726,6 +385,7 @@
     </div>
   </section>
 
+  <!-- handoff -->
   <!-- CTA Banner -->
   <section class="cta-banner">
     <div class="container">
@@ -736,7 +396,7 @@
         <a href="tel:+919999981613" class="btn btn-outline-white btn-lg">📞 +91 999 998 1613</a>
         <a href="https://wa.me/919999981613" class="btn btn-ghost-green btn-lg" target="_blank" rel="noopener">💬 WhatsApp</a>
       </div>
-      <p class="cta-guarantee">No commitment · Fixed-fee · Response within 4 hours</p>
+      <p class="cta-guarantee">No commitment · Response within 4 business hours</p>
     </div>
   </section>
 
@@ -931,7 +591,7 @@
       const allItems = document.querySelectorAll('.faq-item');
       document.getElementById('badge-all').textContent = allItems.length;
 
-      const categories = ['fundamentals', 'saas', 'ecommerce', 'setup', 'tax'];
+      const categories = ['fundamentals', 'fees', 'partners', 'presence', 'gtm', 'deals', 'india', 'online', 'group'];
       categories.forEach(cat => {
         const count = document.querySelectorAll(`.faq-category-section[data-category="${cat}"] .faq-item`).length;
         const badge = document.getElementById(`badge-${cat}`);

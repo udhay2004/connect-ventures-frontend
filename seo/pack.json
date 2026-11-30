@@ -1,0 +1,504 @@
+{
+ "meta": {
+  "/": {
+   "name": "Home",
+   "title": "Connect Ventures: Find Partners & Customers Abroad",
+   "description": "Connect Ventures finds the distributors, buyers, representatives, warehouses and investors Indian businesses need in 50+ countries.",
+   "h1": "Win customers and partners in 50+ countries"
+  },
+  "/services": {
+   "name": "Services hub",
+   "title": "Global Business Expansion Services | Connect Ventures",
+   "description": "Partner search, local representation, market entry strategy, localisation and deals for Indian businesses expanding abroad. Legal work via Comply Globally.",
+   "h1": "Everything after incorporation: partners, people, places and capital"
+  },
+  "/find-partners": {
+   "name": "Find Partners hub",
+   "title": "Find Distributors & Partners Abroad | Connect Ventures",
+   "description": "We find, vet and introduce distributors, buyers, suppliers, investors and JV partners for Indian businesses. Paid on results.",
+   "h1": "Find, vet and meet the right partners in any market"
+  },
+  "/find-partners/distributors": {
+   "name": "Distributors",
+   "title": "Find Overseas Distributors for Indian Exporters",
+   "description": "A structured distributor search for Indian exporters: 50–200 candidates screened, 10–30 prospects shortlisted, first introductions in 6–12 weeks.",
+   "h1": "How to find the right distributor abroad for your product"
+  },
+  "/find-partners/india": {
+   "name": "Partners in India",
+   "title": "Find Indian Manufacturing & JV Partners",
+   "description": "Foreign companies: find vetted Indian manufacturers, distributors and joint-venture partners through Connect Ventures and entryIndia.com.",
+   "h1": "Looking for the right partner in India?"
+  },
+  "/market-presence": {
+   "name": "Market Presence hub",
+   "title": "Local Representation & Market Presence Abroad",
+   "description": "Commercial representatives, dealers, master franchisees, warehouses and offices for Indian businesses entering a new market.",
+   "h1": "Be present in the market before you open an office"
+  },
+  "/market-presence/local-representative": {
+   "name": "Local representative",
+   "title": "Appoint a Local Representative Abroad | CV",
+   "description": "Appoint a commercial representative or country manager abroad without opening a company. Statutory roles are handled by Comply Globally.",
+   "h1": "A local representative for your business, without a local company"
+  },
+  "/market-presence/warehouse-3pl-sourcing": {
+   "name": "Warehouse and 3PL",
+   "title": "Warehouse & 3PL Sourcing for Indian Exporters",
+   "description": "We match bonded, 3PL and fulfilment warehouses in the USA, UK, UAE and Singapore to your volumes, products and marketplace needs.",
+   "h1": "Find the right warehouse and 3PL partner abroad"
+  },
+  "/go-to-market": {
+   "name": "Go-to-Market hub",
+   "title": "Go-to-Market Strategy for Indian Businesses | CV",
+   "description": "Market selection, pricing, channel design, localisation and coaching for Indian businesses entering new markets.",
+   "h1": "Get the commercial plan right before you enter the market"
+  },
+  "/go-to-market/market-entry-strategy": {
+   "name": "Market entry strategy",
+   "title": "Market Entry Strategy for Indian Businesses",
+   "description": "Market selection, channel design, pricing and sequencing for Indian businesses expanding abroad, led by Dr. Anil Gupta and the CV team.",
+   "h1": "Market entry strategy built for Indian businesses"
+  },
+  "/deals-capital": {
+   "name": "Deals and Capital hub",
+   "title": "Buy, Sell & Fund Businesses Across Borders | CV",
+   "description": "A business marketplace, M&A advisory, co-investment and debt funding (CV Capital) for Indian and foreign businesses.",
+   "h1": "Acquire, exit, merge or fund a business anywhere"
+  },
+  "/deals-capital/marketplace": {
+   "name": "Business marketplace",
+   "title": "Business Marketplace: Buy or Sell a Business Abroad",
+   "description": "Browse businesses for sale worldwide, or list yours confidentially. Introductions, due diligence and deal structuring by Connect Ventures.",
+   "h1": "Acquire, exit or merge a business anywhere in the world"
+  },
+  "/countries": {
+   "name": "Countries hub",
+   "title": "Expand to 50+ Countries | Connect Ventures",
+   "description": "Where Indian businesses find distributors, buyers and partners: market guides for the USA, UK, UAE, Singapore, Canada, Germany, Australia and Kenya.",
+   "h1": "Where Indian businesses are winning abroad"
+  },
+  "/countries/usa": {
+   "name": "USA",
+   "title": "Sell in the USA: Distributors & Partners | CV",
+   "description": "How Indian businesses find US distributors, importers and 3PL partners. Channel guide, timelines and partner search from Connect Ventures.",
+   "h1": "Selling in the USA: finding distributors, importers and partners"
+  },
+  "/countries/uae": {
+   "name": "UAE",
+   "title": "Sell in the UAE: Distributors & Partners | CV",
+   "description": "How Indian businesses find UAE distributors, agents and warehouses. Free-zone and mainland channels explained, with partner search.",
+   "h1": "Selling in the UAE: finding distributors, agents and partners"
+  },
+  "/5c-model": {
+   "name": "5C model",
+   "title": "The 5C Framework for Going Global | Connect Ventures",
+   "description": "Coaching, Consulting, Connecting, Collaborating and Co-Creating: the framework Dr. Anil Gupta uses to take Indian businesses abroad.",
+   "h1": "The 5C Framework: how Indian businesses go global in five steps"
+  },
+  "/5c-model/consulting": {
+   "name": "C2 Consulting",
+   "title": "Market Entry & Go-to-Market Consulting | CV",
+   "description": "Market research, pricing, channel design, localisation and brand strategy for Indian businesses entering new markets. Fixed fee.",
+   "h1": "Market entry strategy built for Indian businesses"
+  },
+  "/faq": {
+   "name": "FAQ",
+   "title": "Global Expansion FAQ for Indian Businesses | CV",
+   "description": "Answers on finding distributors, choosing a market model, vetting partners, warehouses, buying a business and fees.",
+   "h1": "Questions Indian founders ask before going global"
+  },
+  "/about": {
+   "name": "About",
+   "title": "About Connect Ventures | Global Business Partner",
+   "description": "Connect Ventures Group, founded by Dr. Anil Gupta, helps Indian businesses win abroad. Business globalisation, with Comply Globally for compliance.",
+   "h1": "Taking Indian businesses global, one connection at a time"
+  },
+  "/dr-anil-gupta": {
+   "name": "Dr. Anil Gupta",
+   "title": "Dr. Anil Gupta: Chairman, Connect Ventures Group",
+   "description": "Dr. Anil Gupta, Chairman of Connect Ventures Group, author of the 5C, RICH and LOCAL frameworks and coach to 8,000+ entrepreneurs.",
+   "h1": "About Dr. Anil Gupta"
+  },
+  "/contact": {
+   "name": "Contact",
+   "title": "Contact Connect Ventures | Start a Partner Search",
+   "description": "Tell us your product and target market. A Connect Ventures specialist replies within 4 business hours. Free 30-minute consultation in IST.",
+   "h1": "Tell us where you want to go. We will find who you need to meet."
+  },
+  "/insights": {
+   "name": "Insights",
+   "title": "Global Expansion Insights for Indian Businesses | CV",
+   "description": "Practical guides on finding distributors, choosing markets, localisation and cross-border deals, written for Indian founders.",
+   "h1": "Insights for Indian businesses going global"
+  },
+  "/tools": {
+   "name": "Tools",
+   "title": "Free Export & Expansion Tools | Connect Ventures",
+   "description": "Export Market Selector, Readiness Scorecard and Partner Search Brief: free tools for Indian businesses planning to expand abroad.",
+   "h1": "Free tools for planning your expansion"
+  }
+ },
+ "services": [
+  {
+   "path": "/find-partners/distributors",
+   "h1": "How to find the right distributor abroad for your product",
+   "Summary": "A distributor search identifies, screens and introduces importers and distributors who already sell products like yours in your target market. We narrow 50 to 200 candidates to 10 to 30 prospects, and you meet a shortlist. First introductions usually follow within six to twelve weeks.",
+   "What you get": "A written search brief; a long list and a screened shortlist; a one-page briefing note on each prospect (registration, years in business, brands carried, financial standing, references); introductions and meeting support.",
+   "How it works": "Brief (week 1) → candidate search (weeks 1–4) → screening and verification (weeks 3–6) → introductions (weeks 6–12) → meetings and negotiation.",
+   "Typical timeline": "Six to twelve weeks to first introductions, depending on the country and category.",
+   "What we need from you": "Product details and specifications; price list and margin structure; minimum order quantities; certifications held; the terms you can offer (exclusivity, territory, credit); samples where relevant.",
+   "How it is paid": "Paid mandate: a small sign-up fee, with the larger part payable on signing a partner we introduced. Amounts are agreed in writing before work starts.",
+   "Hand-off panel": "If your distributor will import goods in its own name you need nothing further. If you will import directly, Comply Globally acts as Importer of Record and handles customs classification.",
+   "FAQs": [
+    [
+     "How do I know a distributor is genuine?",
+     "We verify registration, trading history, financial standing and references before any introduction."
+    ],
+    [
+     "Should I give exclusivity?",
+     "Only against agreed minimum purchase volumes and a review period; see the Distributor Agreement Term Sheet."
+    ],
+    [
+     "Do I need a local company?",
+     "Not to appoint a distributor; Comply Globally advises if you later want one."
+    ]
+   ],
+   "Call to action": "Start a distributor search for [country]"
+  },
+  {
+   "path": "/market-presence/local-representative",
+   "h1": "A local representative for your business, without a local company",
+   "Summary": "A local commercial representative attends meetings, follows up leads, represents your brand at trade events and reports to you, without your opening a company in that country. We source, brief and appoint the representative on commercial terms. Statutory roles such as a registered agent are handled separately by Comply Globally.",
+   "What you get": "A shortlist of representatives or country managers; a written representation agreement; an onboarding brief; monthly activity reporting.",
+   "How it works": "Define territory and targets → source and interview candidates → appoint under a written commercial agreement → onboard and review monthly.",
+   "Typical timeline": "Three to six weeks from brief to appointment.",
+   "What we need from you": "Territory, products, target customers, commission or retainer you can offer, and who will brief the representative.",
+   "How it is paid": "Commission or retainer agreed between you and the representative.",
+   "Hand-off panel": "Where local law also requires a registered agent, resident director or registered office, Comply Globally supplies these and maintains the filings.",
+   "FAQs": [
+    [
+     "Can a representative sign contracts for me?",
+     "Only if you grant written authority; we recommend limiting it to defined thresholds."
+    ],
+    [
+     "Does this create a taxable presence?",
+     "It can in some countries; Comply Globally reviews this before you appoint."
+    ],
+    [
+     "How is the representative paid?",
+     "Usually a retainer plus commission."
+    ]
+   ],
+   "Call to action": "Appoint a representative in [country]"
+  },
+  {
+   "path": "/market-presence/warehouse-3pl-sourcing",
+   "h1": "Find the right warehouse and 3PL partner abroad",
+   "Summary": "We match bonded, third-party logistics and fulfilment warehouses in the USA, UK, UAE and Singapore to your volumes, product type and marketplace requirements, and give you a side-by-side comparison on cost, location and service levels. You choose; we arrange the introductions and the commercial terms.",
+   "What you get": "A requirement brief; three to five matched providers; a comparison sheet (cost per pallet or order, location, services, minimums, contract terms); introductions and trial support.",
+   "How it works": "Brief volumes and product → shortlist providers → compare quotes → introduce and negotiate → trial shipment.",
+   "Typical timeline": "Two to four weeks from brief to shortlist.",
+   "What we need from you": "Monthly volumes, product dimensions and handling needs, marketplace (for example Amazon FBA prep), destination markets.",
+   "How it is paid": "Mandate fee; some providers pay a referral fee, which we disclose.",
+   "Hand-off panel": "Import clearance, Importer of Record and customs classification are handled by Comply Globally.",
+   "FAQs": [
+    [
+     "What is a 3PL?",
+     "A third-party logistics provider that stores, packs and ships goods for you."
+    ],
+    [
+     "Do I need my own importing company?",
+     "Not if an Importer of Record handles imports; Comply Globally offers this."
+    ],
+    [
+     "What does it cost?",
+     "Quotes vary by country and volume; the comparison sheet sets them out side by side."
+    ]
+   ],
+   "Call to action": "Source a warehouse in [country]"
+  },
+  {
+   "path": "/deals-capital/marketplace",
+   "h1": "Acquire, exit or merge a business anywhere in the world",
+   "Summary": "We help you buy, sell or merge a business across borders. Buyers state their sector, size and budget; sellers list confidentially, and nothing becomes public without approval. We arrange introductions, coordinate due diligence and support deal structuring. Overseas investment filings under Indian law are handled by Comply Globally.",
+   "What you get": "Confidential listing or search; screened introductions; due-diligence coordination; deal-structure support.",
+   "How it works": "Define criteria or list the business → match and introduce → due diligence → structure and negotiate → close.",
+   "Typical timeline": "Introductions within one to two business days of review; transaction timelines vary.",
+   "What we need from you": "Buyers: sector, geography, size, budget. Sellers: summary, indicative financials, deal type, contact.",
+   "How it is paid": "",
+   "Hand-off panel": "Comply Globally files the ODI and annual reports required for overseas investment by Indian entities, and handles post-deal statutory work.",
+   "FAQs": [
+    [
+     "Is my listing public?",
+     "No, only after your approval."
+    ],
+    [
+     "Do you verify listings?",
+     "Yes; listings are reviewed before publication."
+    ],
+    [
+     "Can I buy as an individual?",
+     "Rules on overseas investment differ for individuals and companies; Comply Globally advises."
+    ]
+   ],
+   "Call to action": "List your business  |  Browse businesses"
+  },
+  {
+   "path": "/go-to-market/market-entry-strategy",
+   "h1": "Market entry strategy built for Indian businesses",
+   "Summary": "A market entry strategy answers four questions before you spend money abroad: which market, through which channel, at what price, and in what sequence. We combine market research, channel design and pricing work with one-to-one sessions with Dr. Anil Gupta, and deliver a written plan you can execute.",
+   "What you get": "Market shortlist with scoring; channel recommendation (distributor, agent, marketplace or subsidiary); price and margin structure; localisation priorities; a 12-month sequence; a playbook.",
+   "How it works": "Diagnose (readiness scorecard) → research and shortlist → design channel and pricing → plan sequence → review sessions.",
+   "Typical timeline": "Four to eight weeks.",
+   "What we need from you": "Product and cost data; current markets and customers; budget range; leadership time for two to four sessions.",
+   "How it is paid": "Fixed fee agreed in writing.",
+   "Hand-off panel": "Once the plan names a country and a legal structure, Comply Globally forms and maintains the entity.",
+   "FAQs": [
+    [
+     "Which market should I enter first?",
+     "It depends on product, margins and channel; the Export Market Selector gives a first view."
+    ],
+    [
+     "Is this only for large companies?",
+     "No; most clients are MSMEs."
+    ],
+    [
+     "Will you also execute?",
+     "Yes; Connecting and Collaborating follow from the plan."
+    ]
+   ],
+   "Call to action": "Check your readiness  |  Book a consultation"
+  },
+  {
+   "path": "/find-partners/india",
+   "h1": "Looking for the right partner in India?",
+   "Summary": "Foreign companies use Connect Ventures to find Indian manufacturers, distributors and joint-venture partners that match their specification, capacity and certifications. Through entryIndia.com we introduce vetted partners, coordinate visits and support negotiation. Indian entry compliance is handled by our sister firm, Comply Globally.",
+   "What you get": "A sourcing or partner brief; screened Indian candidates; factory or office visits arranged; introductions and negotiation support.",
+   "How it works": "Brief → identify and screen → shortlist and verify → visits and meetings → agreement.",
+   "Typical timeline": "Six to twelve weeks to first introductions.",
+   "What we need from you": "Product specification or partnership model; volumes; certifications required; budget; timeline; preferred states or clusters.",
+   "How it is paid": "Paid mandate: a small sign-up fee when the search begins, and the larger part as a success fee. Amounts are agreed in writing before work starts.",
+   "Hand-off panel": "Registering an Indian entity, FEMA and tax work are handled by Comply Globally.",
+   "FAQs": [
+    [
+     "How do you verify Indian manufacturers?",
+     "Registration, capacity, certifications, references and, where required, an on-site visit."
+    ],
+    [
+     "Can you help with joint ventures?",
+     "Yes, from partner identification to structure."
+    ],
+    [
+     "Do I need an Indian company first?",
+     "Not to begin a search."
+    ]
+   ],
+   "Call to action": "Start a partner search in India"
+  }
+ ],
+ "summaries": [
+  {
+   "path": "/find-partners/buyers-importers",
+   "h1": "Find importers and buyers for your products",
+   "summary": "We identify importers, wholesalers and large buyers in your target market, verify them and arrange introductions and samples.",
+   "handoff": "Importer of Record: Comply Globally"
+  },
+  {
+   "path": "/find-partners/suppliers-manufacturers",
+   "h1": "Find and vet overseas suppliers and manufacturers",
+   "summary": "We search, screen and shortlist overseas suppliers against your specification, with audits arranged where needed.",
+   "handoff": "Customs: Comply Globally"
+  },
+  {
+   "path": "/find-partners/investors",
+   "h1": "Meet the right investors for your cross-border business",
+   "summary": "We introduce angel, venture, strategic and family-office investors with a briefing note on each, after preparing your pitch.",
+   "handoff": "Overseas investment filings: Comply Globally"
+  },
+  {
+   "path": "/find-partners/jv-partners",
+   "h1": "Find a joint-venture partner abroad",
+   "summary": "We identify, screen and introduce potential joint-venture partners and support the commercial terms.",
+   "handoff": "JV structure and ODI: Comply Globally"
+  },
+  {
+   "path": "/find-partners/government-relations",
+   "h1": "Government and public-sector contacts abroad",
+   "summary": "Country specialists who advise on licensing, tenders and public-sector engagement, and open the right doors.",
+   "handoff": "Licences requiring filings: Comply Globally"
+  },
+  {
+   "path": "/market-presence/country-dealer",
+   "h1": "Appoint a dealer in your target country",
+   "summary": "We find a dealer who will stock, sell and service your products under your brand, on agreed territory and targets.",
+   "handoff": "Importer of Record: Comply Globally"
+  },
+  {
+   "path": "/market-presence/master-franchise",
+   "h1": "Appoint a master franchisee for an entire country",
+   "summary": "We find a partner able to develop your brand across a whole country through sub-franchisees.",
+   "handoff": "Franchise entity: Comply Globally"
+  },
+  {
+   "path": "/market-presence/office-space",
+   "h1": "Offices, coworking and virtual offices abroad",
+   "summary": "We source private offices, coworking, virtual offices and meeting rooms for a commercial presence.",
+   "handoff": "Registered office: Comply Globally"
+  },
+  {
+   "path": "/market-presence/sales-partner-recruitment",
+   "h1": "Recruit independent sales partners abroad",
+   "summary": "We recruit, contract and brief independent sales partners in your target market.",
+   "handoff": "Employment compliance via EOR: Comply Globally"
+  },
+  {
+   "path": "/go-to-market/market-research",
+   "h1": "Market research for Indian exporters",
+   "summary": "Demand sizing, competitor mapping, consumer studies and brand-intelligence reports for your target market.",
+   "handoff": "None"
+  },
+  {
+   "path": "/go-to-market/localisation",
+   "h1": "Localise your product, packaging and pricing",
+   "summary": "We adapt features, labelling, packaging, pricing and messaging to local rules and shelves.",
+   "handoff": "Regulatory certification: Comply Globally"
+  },
+  {
+   "path": "/go-to-market/website-localisation",
+   "h1": "A website that overseas buyers trust",
+   "summary": "Localised website, domain, local SEO and business listings, in 20+ languages where needed.",
+   "handoff": "None"
+  },
+  {
+   "path": "/go-to-market/ceo-coaching",
+   "h1": "One-to-one coaching with Dr. Anil Gupta",
+   "summary": "Strategy sessions on market choice, positioning, team, investor messaging and leadership.",
+   "handoff": "None"
+  },
+  {
+   "path": "/deals-capital/projects",
+   "h1": "Projects seeking distributors, partners and investors",
+   "summary": "Live cross-border projects, reviewed before listing, open to qualified partners.",
+   "handoff": "None"
+  },
+  {
+   "path": "/deals-capital/debt-funding",
+   "h1": "Debt funding through CV Capital",
+   "summary": "Debt funding for Indian businesses through CV Capital, part of Connect Ventures Group.",
+   "handoff": "Documentation filings: Comply Globally"
+  },
+  {
+   "path": "/deals-capital/m-and-a",
+   "h1": "Mergers and acquisitions advisory",
+   "summary": "Valuation, pitch preparation, joint-venture modelling and investor matching.",
+   "handoff": "Post-deal filings: Comply Globally"
+  },
+  {
+   "path": "/deals-capital/due-diligence-reports",
+   "h1": "Business information and due-diligence reports",
+   "summary": "Credit, background, litigation and beneficial-ownership checks on foreign partners.",
+   "handoff": "None"
+  },
+  {
+   "path": "/deals-capital/debt-recovery",
+   "h1": "Cross-border debt collection and recovery",
+   "summary": "Demand notices and coordination with accredited collection agents abroad.",
+   "handoff": "Legal proceedings: local counsel"
+  }
+ ],
+ "hubs": {
+  "/find-partners": {
+   "h1": "Find, vet and meet the right partners in any market",
+   "intro": "The right introduction matters more than the right address. We search, screen and introduce the distributors, buyers, suppliers, investors and joint-venture partners your business needs, and you meet only those who are ready to deal. Engagements are paid mainly on results.",
+   "cta": "Start a partner search"
+  },
+  "/market-presence": {
+   "h1": "Be present in the market before you open an office",
+   "intro": "A representative, a dealer, a warehouse or a master franchisee can give your business a presence abroad within weeks, without a local company. We source and appoint them on commercial terms; where local law requires a statutory role, Comply Globally provides it.",
+   "cta": "Discuss your market"
+  },
+  "/go-to-market": {
+   "h1": "Get the commercial plan right before you enter the market",
+   "intro": "Most failures abroad are commercial, not legal: the wrong market, the wrong channel, the wrong price. We help you decide where to go, how to sell and what to adapt, with research, consulting and one-to-one coaching from Dr. Anil Gupta.",
+   "cta": "Check your readiness"
+  },
+  "/deals-capital": {
+   "h1": "Acquire, exit, merge or fund a business anywhere",
+   "intro": "Whether you are buying a business abroad, selling yours, forming a joint venture or raising debt, we bring the counterparties, coordinate due diligence and structure the deal. Overseas investment filings and post-deal compliance are handled by Comply Globally.",
+   "cta": "List or browse businesses"
+  }
+ },
+ "faq": [
+  {
+   "q": "How do I find a distributor for my product in the USA, UK or UAE?",
+   "a": "Start with a written brief covering your product, margin structure, target channel and minimum order terms. A search then screens 50 to 200 candidate distributors down to 10 to 30 prospects, and a shortlist is introduced to you. First introductions usually take six to twelve weeks, depending on the market and category.",
+   "cat": "Fundamentals"
+  },
+  {
+   "q": "Distributor, agent or own subsidiary: which suits my first export market?",
+   "a": "A distributor buys and resells your goods, so it carries stock and credit risk but earns a larger margin. An agent only secures orders for a commission. A subsidiary gives full control but needs capital and people. Most Indian exporters begin with a distributor or agent and add a subsidiary once volumes justify it.",
+   "cat": "Fundamentals"
+  },
+  {
+   "q": "How much does a partner search cost, and what is a success fee?",
+   "a": "Engagements run on a paid mandate: a small sign-up fee when the search begins, and the larger part of our fee payable only when you sign a partner we introduced. Exact amounts depend on the country, product and partner type, and are set out in a written mandate before any work starts.",
+   "cat": "Fees"
+  },
+  {
+   "q": "How long does it take to get the first qualified introduction?",
+   "a": "Typically six to twelve weeks from a complete brief. The first weeks go to screening and verification, because an introduction to an unsuitable partner wastes your time. Clearly defined products with known margins, and markets where we already hold networks, tend to move faster.",
+   "cat": "Fundamentals"
+  },
+  {
+   "q": "How do you vet a foreign partner before I meet them?",
+   "a": "We check legal registration, years in business, financial standing, brands carried, references from current suppliers and any litigation. For larger commitments, a due-diligence report adds credit, background and beneficial-ownership checks. You receive a short written note on each prospect before any meeting.",
+   "cat": "Partners"
+  },
+  {
+   "q": "Can I appoint a local representative without opening a company?",
+   "a": "Yes, for commercial purposes. A marketing representative or country manager can attend meetings, follow up leads and represent your brand without a local entity. Whether a statutory role such as a registered agent is also required depends on local law, and our sister firm Comply Globally advises on that.",
+   "cat": "Presence"
+  },
+  {
+   "q": "How do I find a 3PL warehouse in Dubai or the UK for Amazon FBA stock?",
+   "a": "We match warehouses to your volumes, product type, handling needs and marketplace requirements, covering bonded, 3PL and fulfilment facilities. You receive a comparison on cost, location and service levels. Importer of Record and customs documentation are handled by Comply Globally.",
+   "cat": "Presence"
+  },
+  {
+   "q": "How do I buy an existing business abroad?",
+   "a": "Begin by defining sector, size, geography, budget and the deal structure you prefer. We search listed and off-market opportunities, arrange confidential introductions and coordinate due diligence and deal structuring. Overseas investment filings under Indian rules, and post-acquisition statutory work, are handled by Comply Globally.",
+   "cat": "Deals"
+  },
+  {
+   "q": "What is a master country franchise and when does it make sense?",
+   "a": "A master franchise gives one partner the exclusive right to develop your brand across an entire country, usually through sub-franchisees. It suits proven, replicable concepts with documented operating systems. It is a poor fit for a brand that has not yet succeeded in even one market.",
+   "cat": "Presence"
+  },
+  {
+   "q": "How do I localise packaging and pricing for a new market?",
+   "a": "Check three things first: mandatory label content and language in the target country, the price points of comparable local products, and the margin expected by the distributor and retailer. Work backwards from the shelf price to your ex-works price to test viability before redesigning anything.",
+   "cat": "Go-to-market"
+  },
+  {
+   "q": "How do foreign companies find manufacturing or JV partners in India?",
+   "a": "Through a structured search of Indian manufacturers matched to specification, capacity, certifications and export experience. Our entryIndia.com platform matches foreign firms with Indian partners, and Indian firms with foreign partners. Visits and meetings are coordinated, and Comply Globally advises on the entity structure.",
+   "cat": "India"
+  },
+  {
+   "q": "What is the difference between Connect Ventures and Comply Globally?",
+   "a": "Connect Ventures finds customers, partners, places and capital for your business abroad. Comply Globally keeps your entities legally compliant, covering incorporation, tax, secretarial work, FEMA and payroll. Both belong to Connect Ventures Group under Chairman Dr. Anil Gupta, so one team coordinates both halves.",
+   "cat": "Group"
+  },
+  {
+   "q": "Do I need a US company to accept Stripe or PayPal payments from American customers?",
+   "a": "Not strictly, but a US entity usually makes onboarding, fees and access to dollar accounts easier. Which structure suits you is a legal and tax decision, explained in Comply Globally's US formation guide. The commercial point is that American customers expect to pay in dollars by familiar methods, so settle this before you finalise pricing.",
+   "cat": "Selling online"
+  },
+  {
+   "q": "Do I need a US company to sell on Amazon.com from India?",
+   "a": "Not strictly, but a US entity helps with payouts, trademarks and avoiding per-shipment importer fees. On the commercial side, you need a trademark application to qualify for Amazon Brand Registry, a warehouse partner for fulfilment, and a landed-cost model that works at Amazon's fees. We help with the last two; Comply Globally forms the entity.",
+   "cat": "Selling online"
+  }
+ ]
+}
