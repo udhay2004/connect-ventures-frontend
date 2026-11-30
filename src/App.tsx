@@ -1,18 +1,12 @@
 import React, { useEffect, useState, useRef } from 'react';
 import NetworkHero from './components/NetworkHero';
-import RichFramework from './components/RichFramework';
-import EcosystemMap from './components/EcosystemMap';
-import TrustCredibility from './components/TrustCredibility';
-import AwardsRecognition from './components/AwardsRecognition';
-import BusinessLifecycle from './components/BusinessLifecycle';
-import BrandPromise from './components/BrandPromise';
-import WhyChooseUs from './components/WhyChooseUs';
 import C5CoCreationModal from './components/C5CoCreationModal';
 
 // When the page opened; the backend's spam guard rejects forms sent too quickly
 const PAGE_OPENED_AT = Date.now();
 import ResourcesSection, { ResourcesDrawer } from './components/ResourcesSection';
 import OfficesSection from './components/OfficesSection';
+import { HomeOffer, HomeProof } from './components/HomeSections';
 import { 
   FileText, 
   Percent, 
@@ -284,8 +278,8 @@ export default function App() {
   }
 };
 
-  const openCalendly = () => {
-    window.open('https://calendly.com/connectventures', '_blank');
+  const openBooking = () => {
+    window.open('https://wa.me/919999981613?text=' + encodeURIComponent('Hello, I would like to book a free 30-minute consultation. My preferred day and time (IST) is '), '_blank', 'noopener');
   };
 
   const toggleFaq = (idx: number) => {
@@ -335,7 +329,7 @@ export default function App() {
       <div className="topbar" id="topbar">
         <div className="container flex items-center justify-between w-full">
           <div className="topbar-item">
-            <strong>1,000+</strong> clients · <strong>50+</strong> countries · Chairman: <strong>Dr. Anil Gupta</strong> · Connect Ventures Inc USA
+            <strong>1,100+</strong> clients served · <strong>50+</strong> countries · Chairman: <strong>Dr. Anil Gupta</strong>
           </div>
           <div className="topbar-phones">
             <a href="tel:+13022141717" className="topbar-phone select-all">
@@ -344,8 +338,7 @@ export default function App() {
             <a href="tel:+919999981613" className="topbar-phone select-all">
               <Phone className="topbar-phone-icon" /> +91 99999 81613
             </a>
-            <span className="topbar-award">Most Promising Service Provider 2025</span>
-            <span className="topbar-award">Top 10 Compliance — SiliconIndia</span>
+            <a className="topbar-phone" href="https://complyglobally.com/company-formation-management/?utm_source=cv&utm_medium=handoff&utm_campaign=header" target="_blank" rel="noopener">Legal and compliance: Comply Globally ↗</a>
           </div>
         </div>
       </div>
@@ -377,31 +370,28 @@ export default function App() {
           </button>
           
           <div className={`nav-links ${menuOpen ? 'open' : ''}`} id="nav-links">
-            <a href="#" className={`nav-link ${activeSection === 'hero' ? 'active' : ''}`} onClick={() => setMenuOpen(false)}>Home</a>
-            <a href="about.html" className="nav-link" onClick={() => setMenuOpen(false)}>About Us</a>
-            <a href="services.html" className="nav-link" onClick={() => setMenuOpen(false)}>Our Services</a>
+            <a href="/find-partners" className="nav-link" onClick={() => setMenuOpen(false)}>Find Partners</a>
+            <a href="/market-presence" className="nav-link" onClick={() => setMenuOpen(false)}>Market Presence</a>
+            <a href="/go-to-market" className="nav-link" onClick={() => setMenuOpen(false)}>Go-to-Market</a>
+            <a href="/deals-capital" className="nav-link" onClick={() => setMenuOpen(false)}>Deals and Capital</a>
+            <a href="/countries" className="nav-link" onClick={() => setMenuOpen(false)}>Countries</a>
             <div className="nav-dropdown">
-              <button type="button" className="nav-link nav-dropdown-toggle" aria-haspopup="true">Opportunities <span className="nav-caret" aria-hidden="true">&#9662;</span></button>
+              <button type="button" className="nav-link nav-dropdown-toggle" aria-haspopup="true">About <span className="nav-caret" aria-hidden="true">&#9662;</span></button>
               <div className="nav-dropdown-menu">
-                <a href="projects.html" className="nav-link nav-dropdown-item" onClick={() => setMenuOpen(false)}>Projects</a>
-                <a href="marketplace.html" className="nav-link nav-dropdown-item" onClick={() => setMenuOpen(false)}>Marketplace</a>
+                <a href="/about" className="nav-link nav-dropdown-item" onClick={() => setMenuOpen(false)}>Our Story</a>
+                <a href="/dr-anil-gupta" className="nav-link nav-dropdown-item" onClick={() => setMenuOpen(false)}>Dr. Anil Gupta</a>
+                <a href="/5c-model" className="nav-link nav-dropdown-item" onClick={() => setMenuOpen(false)}>The 5C Framework</a>
+                <a href="/tools" className="nav-link nav-dropdown-item" onClick={() => setMenuOpen(false)}>Free Tools</a>
+                <a href="/resources" className="nav-link nav-dropdown-item" onClick={() => setMenuOpen(false)}>Resources</a>
+                <a href="/partners" className="nav-link nav-dropdown-item" onClick={() => setMenuOpen(false)}>Become a Partner</a>
+                <a href="/contact" className="nav-link nav-dropdown-item" onClick={() => setMenuOpen(false)}>Contact</a>
               </div>
             </div>
-            <a href="countries.html" className={`nav-link ${activeSection === 'countries' ? 'active' : ''}`} onClick={() => setMenuOpen(false)}>Countries</a>
-            <a href="partners.html" className="nav-link" onClick={() => setMenuOpen(false)}>Partners</a>
-            <a
-              href="resources.html"
-              className="nav-link"
-              onClick={() => setMenuOpen(false)}
-            >
-              Resources
-            </a>
-            <a href="#contact" className={`nav-link ${activeSection === 'contact' ? 'active' : ''}`} onClick={() => setMenuOpen(false)}>Contact</a>
-            <a href="#contact" className="nav-link nav-links-cta" onClick={() => setMenuOpen(false)}>Free Consultation</a>
+            <a href="/tools/partner-search-brief" className="nav-link nav-links-cta" onClick={() => setMenuOpen(false)}>Start a Partner Search</a>
           </div>
           
-          <a href="#contact" className="nav-cta btn-shimmer">
-            Free consultation
+          <a href="/tools/partner-search-brief" className="nav-cta btn-shimmer">
+            Start a Partner Search
           </a>
         </div>
       </nav>
@@ -446,31 +436,30 @@ export default function App() {
 
 
             <h1 className="hero-h1 in" id="hero-h1">
-              Where businesses<br />
-              go global
+              Win customers and partners
             </h1>
             <span className="hero-h1-line2 in relative block pb-2 max-w-full" id="hero-h1-line2">
-              Your partner in a foreign land, <span className="whitespace-nowrap">across 50+ countries.</span>
+              in 50+ countries
               <span className="absolute bottom-0 left-0 right-12 h-[3px] bg-gradient-to-r from-[var(--teal)] via-[var(--blue)] to-amber-400 rounded-full opacity-80" />
             </span>
 
             <p className="hero-subline in" id="hero-subline">
-              Establish your international presence seamlessly with a trusted expansion partner. From entity setup and compliance audits to localised market entry, we handle your regional operations across six continents.
+              Connect Ventures finds, vets and introduces the distributors, buyers, representatives, warehouses and investors that Indian businesses need abroad. Our sister firm, Comply Globally, keeps the legal side in order.
             </p>
 
             <div className="hero-btns in" id="hero-btns">
-              <a href="#contact" className="btn-hero-primary btn-shimmer block text-center">
-                Book Free Consultation &nbsp;→
+              <a href="/tools/partner-search-brief" className="btn-hero-primary btn-shimmer block text-center">
+                Start a partner search &nbsp;→
               </a>
-              <a href="#services" className="btn-hero-secondary btn-shimmer text-center" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+              <a href="/tools/readiness-scorecard" className="btn-hero-secondary btn-shimmer text-center" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                 <Briefcase className="w-4 h-4" />
-                Explore Services
+                Check your readiness in 5 minutes
               </a>
             </div>
 
             <div className="hero-stats-row w-full in" id="hero-stats-row">
               <div className="hsr-stat">
-                <div className="hsr-val"><CountUpTo end={1000} suffix="+" /></div>
+                <div className="hsr-val"><CountUpTo end={1100} suffix="+" /></div>
                 <div className="hsr-lbl">Clients served</div>
               </div>
               <div className="hsr-stat">
@@ -478,12 +467,12 @@ export default function App() {
                 <div className="hsr-lbl">Countries</div>
               </div>
               <div className="hsr-stat">
-                <div className="hsr-val"><CountUpTo end={4.7} decimals={1} suffix="★" /></div>
-                <div className="hsr-lbl">Trustpilot</div>
+                <div className="hsr-val"><CountUpTo end={8000} suffix="+" /></div>
+                <div className="hsr-lbl">Entrepreneurs coached by Dr. Gupta</div>
               </div>
               <div className="hsr-stat">
-                <div className="hsr-val"><CountUpTo end={6} /></div>
-                <div className="hsr-lbl">Continents</div>
+                <div className="hsr-val"><CountUpTo end={4} suffix=" hrs" /></div>
+                <div className="hsr-lbl">Business-hours response</div>
               </div>
             </div>
           </div>
@@ -503,32 +492,34 @@ export default function App() {
       <div className="marquee-wrap">
         <div className="marquee-track">
           <span className="mi"><span className="dot" />Local Representation</span>
-          <span className="mi"><span className="dot" />International Banking</span>
+          <span className="mi"><span className="dot" />Distributor Search</span>
           <span className="mi"><span className="dot" />Product Localization</span>
-          <span className="mi"><span className="dot" />Secretarial Compliance</span>
-          <span className="mi"><span className="dot" />IOR / EOR Services</span>
+          <span className="mi"><span className="dot" />Buyers &amp; Importers</span>
+          <span className="mi"><span className="dot" />Warehouse &amp; 3PL</span>
           <span className="mi"><span className="dot" />Stakeholder Search</span>
-          <span className="mi"><span className="dot" />Trade Finance</span>
-          <span className="mi"><span className="dot" />Visa &amp; Immigration</span>
-          <span className="mi"><span className="dot" />Patent &amp; Trademark</span>
+          <span className="mi"><span className="dot" />Debt Funding</span>
+          <span className="mi"><span className="dot" />Joint Ventures</span>
+          <span className="mi"><span className="dot" />Business Marketplace</span>
           <span className="mi"><span className="dot" />Deal Facilitation</span>
           <span className="mi"><span className="dot" />Market Research</span>
           <span className="mi"><span className="dot" />Localization</span>
           {/* Repeated items for circular infinite scrolling layout */}
           <span className="mi"><span className="dot" />Local Representation</span>
-          <span className="mi"><span className="dot" />International Banking</span>
+          <span className="mi"><span className="dot" />Distributor Search</span>
           <span className="mi"><span className="dot" />Product Localization</span>
-          <span className="mi"><span className="dot" />Secretarial Compliance</span>
-          <span className="mi"><span className="dot" />IOR / EOR Services</span>
+          <span className="mi"><span className="dot" />Buyers &amp; Importers</span>
+          <span className="mi"><span className="dot" />Warehouse &amp; 3PL</span>
           <span className="mi"><span className="dot" />Stakeholder Search</span>
-          <span className="mi"><span className="dot" />Trade Finance</span>
-          <span className="mi"><span className="dot" />Visa &amp; Immigration</span>
-          <span className="mi"><span className="dot" />Patent &amp; Trademark</span>
+          <span className="mi"><span className="dot" />Debt Funding</span>
+          <span className="mi"><span className="dot" />Joint Ventures</span>
+          <span className="mi"><span className="dot" />Business Marketplace</span>
           <span className="mi"><span className="dot" />Deal Facilitation</span>
           <span className="mi"><span className="dot" />Market Research</span>
           <span className="mi"><span className="dot" />Localization</span>
         </div>
       </div>
+
+      <HomeOffer />
 
       {/* 🛡️ 5C EXPANSION FRAMEWORK SECTION */}
       <section className="fivec-section section" id="fivec">
@@ -567,7 +558,7 @@ export default function App() {
 
             {/* C1 */}
             <a 
-              href="coaching.html"
+              href="/coaching"
               className="c-card c1 sr relative overflow-hidden group hover:border-[var(--teal)] transition-all duration-300 block"
               style={{ textDecoration: 'none', color: 'inherit' }}
             >
@@ -581,7 +572,7 @@ export default function App() {
                 <div className="c-items">
                   <div className="c-item">CEO &amp; founder coaching</div>
                   <div className="c-item">Global market entry strategy</div>
-                  <div className="c-item">Succession planning</div>
+                  <div className="c-item">Leadership for global growth</div>
                   <div className="c-item">Tech product planning</div>
                   <div className="c-item">Research reports &amp; cases</div>
                 </div>
@@ -593,7 +584,7 @@ export default function App() {
 
             {/* C2 */}
             <a 
-              href="consulting.html"
+              href="/consulting"
               className="c-card c2 sr sr-delay-1 relative overflow-hidden group hover:border-[var(--teal)] transition-all duration-300 block"
               style={{ textDecoration: 'none', color: 'inherit' }}
             >
@@ -605,11 +596,11 @@ export default function App() {
               </div>
               <div className="c-body">
                 <div className="c-items">
-                  <div className="c-item">Local representation</div>
-                  <div className="c-item">Cross-border legal drafting</div>
-                  <div className="c-item">Cross-border banking</div>
-                  <div className="c-item">IPR — Patent, TM, Copyright</div>
-                  <div className="c-item">Trade finance &amp; MSME credit</div>
+                  <div className="c-item">Market research</div>
+                  <div className="c-item">Pricing and margin design</div>
+                  <div className="c-item">Channel design</div>
+                  <div className="c-item">Localisation and brand strategy</div>
+                  <div className="c-item">Commercial contracts</div>
                 </div>
               </div>
               <span className="c-cta w-full text-left bg-transparent border-none p-0 font-semibold block">
@@ -619,7 +610,7 @@ export default function App() {
 
             {/* C3 */}
             <a 
-              href="connecting.html"
+              href="/connecting"
               className="c-card c3 sr sr-delay-2 relative overflow-hidden group hover:border-[var(--teal)] transition-all duration-300 block"
               style={{ textDecoration: 'none', color: 'inherit' }}
             >
@@ -645,7 +636,7 @@ export default function App() {
 
             {/* C4 */}
             <a 
-              href="collaboration.html"
+              href="/collaboration"
               className="c-card c4 sr sr-delay-3 relative overflow-hidden group hover:border-[var(--teal)] transition-all duration-300 block"
               style={{ textDecoration: 'none', color: 'inherit' }}
             >
@@ -657,11 +648,11 @@ export default function App() {
               </div>
               <div className="c-body">
                 <div className="c-items">
-                  <div className="c-item">IOR / EOR / AOR services</div>
+                  <div className="c-item">Warehouse and 3PL sourcing</div>
                   <div className="c-item">Deal facilitation &amp; structuring</div>
                   <div className="c-item">SHA, term sheets, MOU drafting</div>
-                  <div className="c-item">3PL warehouse &amp; logistics</div>
-                  <div className="c-item">Customs &amp; EXIM services</div>
+                  <div className="c-item">Local representatives and dealers</div>
+                  <div className="c-item">Sales-partner recruitment</div>
                 </div>
               </div>
               <span className="c-cta w-full text-left bg-transparent border-none p-0 font-semibold block">
@@ -671,7 +662,7 @@ export default function App() {
 
             {/* C5 */}
             <a 
-              href="co-creation.html"
+              href="/co-creation"
               className="c-card c5 sr sr-delay-4 relative overflow-hidden group cursor-pointer hover:border-[var(--teal)] transition-all duration-300 block"
               style={{ textDecoration: 'none', color: 'inherit' }}
             >
@@ -687,7 +678,7 @@ export default function App() {
                   <div className="c-item">JV facilitation &amp; M&amp;A</div>
                   <div className="c-item">Syndicate leadership</div>
                   <div className="c-item">Commodity marketplace (HK)</div>
-                  <div className="c-item">Estate planning &amp; succession</div>
+                  <div className="c-item">CV Capital debt funding</div>
                 </div>
               </div>
               <span className="c-cta w-full text-left bg-transparent border-none p-0 font-semibold block">
@@ -705,10 +696,10 @@ export default function App() {
               </div>
               <div className="c-body">
                 <div className="c-items">
-                  <div className="c-item !text-slate-700 before:!content-['✓'] before:!text-[#00c9a7] before:font-bold">Tailored corporate structures</div>
-                  <div className="c-item !text-slate-700 before:!content-['✓'] before:!text-[#00c9a7] before:font-bold">Custom EXIM corridor maps</div>
+                  <div className="c-item !text-slate-700 before:!content-['✓'] before:!text-[#00c9a7] before:font-bold">Tailored partner search</div>
+                  <div className="c-item !text-slate-700 before:!content-['✓'] before:!text-[#00c9a7] before:font-bold">Custom market shortlists</div>
                   <div className="c-item !text-slate-700 before:!content-['✓'] before:!text-[#00c9a7] before:font-bold">Specialized-broker hunts</div>
-                  <div className="c-item !text-slate-700 before:!content-['✓'] before:!text-[#00c9a7] before:font-bold">Custom tax planning models</div>
+                  <div className="c-item !text-slate-700 before:!content-['✓'] before:!text-[#00c9a7] before:font-bold">Custom market entry plans</div>
                   <div className="c-item !text-slate-700 before:!content-['✓'] before:!text-[#00c9a7] before:font-bold">24/7 dedicated advisor support</div>
                 </div>
               </div>
@@ -718,7 +709,7 @@ export default function App() {
 
           <div className="text-center mt-[28px]">
             <a 
-              href="5c-model.html" 
+              href="/5c-model" 
               className="color-ink hover:text-[#2dd4bf] transition-all duration-300 bg-transparent inline-flex items-center gap-[9px] py-[14px] px-[28px] text-sm font-semibold"
             >
               Explore the complete 5C framework →
@@ -727,30 +718,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 🗺️ A-Z SOLUTIONS ECOSYSTEM MAP SECTION */}
-      <EcosystemMap />
-
-
-
-      {/* 🧬 WHY CHOOSE US */}
-      <div id="about">
-        <WhyChooseUs />
-      </div>
-
-      {/* 🤝 BRAND PROMISE SECTION */}
-      <BrandPromise />
-
-      {/* 🛡️ TRUST & REGULATORY CREDIBILITY CORES */}
-      <TrustCredibility />
-
-      {/* 🏆 INDUSTRY HONORS & RANKINGS TIMELINE */}
-      <AwardsRecognition />
-
-      {/* 🔮 R.I.C.H METHODOLOGY SECTION */}
-      <RichFramework />
-
-      {/* 🧬 THE GLOBAL EXPANSION LIFECYCLE METHODOLOGY */}
-      <BusinessLifecycle />
+      <HomeProof />
 
       {/* 🧭 INTEGRATIVE ACTIVE COUNTRIES */}
       <section className="countries-section section relative overflow-hidden border-t border-slate-900" id="countries">
@@ -767,7 +735,7 @@ export default function App() {
                 </span>
               </h2>
               <p className="mt-4 text-slate-400">
-                From the Americas to ASEAN, from the Gulf to Scandinavia — Connect Ventures has active client engagements across 6 continents.
+                Distributors, buyers, representatives, warehouses and investors for Indian businesses in 50+ countries.
               </p>
               
               <div className="c-meta flex gap-9 mt-6">
@@ -776,8 +744,8 @@ export default function App() {
                   <div className="lbl text-xs text-slate-500 uppercase tracking-widest font-semibold mt-1">Countries active</div>
                 </div>
                 <div>
-                  <div className="val"><CountUpTo end={6} /></div>
-                  <div className="lbl text-xs text-slate-500 uppercase tracking-widest font-semibold mt-1">Continents</div>
+                  <div className="val"><CountUpTo end={1100} suffix="+" /></div>
+                  <div className="lbl text-xs text-slate-500 uppercase tracking-widest font-semibold mt-1">Clients served by the Group</div>
                 </div>
                 <div>
                   <div className="val"><CountUpTo end={3} /></div>
@@ -830,9 +798,6 @@ export default function App() {
               <span className="label-dot" />Client success stories
             </div>
             <h2 className="reveal-h2"><span className="reveal-h2-inner">What our clients say — <em>in their own words</em></span></h2>
-            <p className="sh-sub">
-              Rated 4.7★ on Trustpilot from 1,000+ verified client reviews.
-            </p>
           </div>
           
           <div className="t-grid">
@@ -862,19 +827,6 @@ export default function App() {
               <span className="t-flag-prominent">🇺🇸 USA</span>
             </div>
 
-            {/* T3 */}
-            <div className="t-card sr sr-delay-2">
-              <div className="t-stars">
-                <div className="t-stars-width">★★★★★</div>
-              </div>
-              <blockquote className="t-q">
-                A Sales Tax compliance issue I struggled with for 2 years was resolved in the first call itself. That kind of competence and speed is what sets them apart.
-              </blockquote>
-              <div className="t-name">Edwin</div>
-              <div className="t-role">Director, SureTech Inc</div>
-              <span className="t-flag-prominent">🇺🇸 USA</span>
-            </div>
-
             {/* T4 */}
             <div className="t-card sr sr-delay-3">
               <div className="t-stars">
@@ -888,31 +840,6 @@ export default function App() {
               <span className="t-flag-prominent">🇺🇸 USA · 🇪🇺 Europe</span>
             </div>
 
-            {/* T5 */}
-            <div className="t-card sr sr-delay-4">
-              <div className="t-stars">
-                <div className="t-stars-width">★★★★★</div>
-              </div>
-              <blockquote className="t-q">
-                Expansion into Singapore was quick and stress-free. Tax and compliance across jurisdictions are no longer stressful — everything is timely and accurate.
-              </blockquote>
-              <div className="t-name">Dr Arpan Gupta</div>
-              <div className="t-role">Director, HiTech Pte</div>
-              <span className="t-flag-prominent">🇸🇬 Singapore</span>
-            </div>
-
-            {/* T6 */}
-            <div className="t-card sr sr-delay-5">
-              <div className="t-stars">
-                <div className="t-stars-width">★★★★★</div>
-              </div>
-              <blockquote className="t-q">
-                A clear roadmap for global growth covering the US, UK, and Canada. Visa and immigration support for our team was handled professionally from start to finish.
-              </blockquote>
-              <div className="t-name">Mamraj Chahar</div>
-              <div className="t-role">Chief Investment Officer</div>
-              <span className="t-flag-prominent">🇨🇦 Canada · 🇬🇧 UK</span>
-            </div>
           </div>
         </div>
       </section>
@@ -932,7 +859,7 @@ export default function App() {
                 <em className="font-serif italic text-teal2">We'll handle everything from there.</em>
               </h2>
               <p className="text-slate-500 mb-6 font-medium">
-                We have helped 1,000+ Indian businesses navigate global expansion — from single-country setups to 7-country operations over 3 years.
+                Share your product and your target market, and a Connect Ventures specialist will reply within four business hours with a realistic view of how to proceed.
               </p>
               
               <div className="check-list">
@@ -958,10 +885,10 @@ export default function App() {
               
               <div className="mt-6 flex">
                 <button 
-                  onClick={openCalendly} 
+                  onClick={openBooking} 
                   className="fsub w-auto py-3.5 px-6 block text-center rounded-xl font-bold cursor-pointer"
                 >
-                  📅 Schedule in Dr. Gupta's calendar
+                  Book a free consultation on WhatsApp (IST)
                 </button>
               </div>
             </div>
@@ -969,10 +896,10 @@ export default function App() {
             <div>
               <div className="form-box border border-slate-200">
                 <div className="form-title">
-                  Get your free global expansion assessment
+                  Start a partner search
                 </div>
                 <div className="form-sub select-none">
-                  Our team responds within 4 hours.
+                  Our team responds within 4 business hours.
                 </div>
                 
                 <form className="lead-form mt-4" noValidate onSubmit={handleFormSubmit}>
@@ -1015,14 +942,17 @@ export default function App() {
                   <div className="fg-floating font-sans">
                     <select id="service-select" className="fc peer" defaultValue="" required>
                       <option value="" disabled hidden></option>
-                      <option value="representation">Local representation (agent, director, IOR, EOR)</option>
-                      <option value="banking">International banking setup</option>
-                      <option value="ior">IOR / EOR services</option>
-                      <option value="glocalization">Globalization &amp; glocalization</option>
-                      <option value="stakeholder">Stakeholder search</option>
-                      <option value="visa">Visa &amp; immigration</option>
-                      <option value="framework">Full 5C expansion package</option>
-                      <option value="guidance">Not sure — need guidance</option>
+                      <option value="Find distributors or buyers abroad">Find distributors or buyers abroad</option>
+                      <option value="Find suppliers or manufacturers">Find suppliers or manufacturers</option>
+                      <option value="Appoint a local representative or dealer">Appoint a local representative or dealer</option>
+                      <option value="Warehouse or 3PL sourcing">Warehouse or 3PL sourcing</option>
+                      <option value="Market entry strategy or CEO coaching">Market entry strategy or CEO coaching</option>
+                      <option value="Localisation or website for a new market">Localisation or website for a new market</option>
+                      <option value="Buy, sell or merge a business">Buy, sell or merge a business</option>
+                      <option value="Investors or debt funding (CV Capital)">Investors or debt funding (CV Capital)</option>
+                      <option value="Find a partner in India (foreign companies)">Find a partner in India (foreign companies)</option>
+                      <option value="Company formation, tax, compliance, payroll, banking or visas">Company formation, tax, compliance, payroll, banking or visas</option>
+                      <option value="Not sure">Not sure</option>
                     </select>
                     <label htmlFor="service-select" className="fl-floating">Primary service *</label>
                   </div>
@@ -1047,7 +977,7 @@ export default function App() {
                         Processing assessment...
                       </span>
                     ) : formSubmitted ? (
-                      '✓ Enquiry sent — we\'ll respond within 4 hours' 
+                      '✓ Enquiry sent — we\'ll respond within 4 business hours' 
                     ) : (
                       'Send my enquiry — get a free assessment →'
                     )}
@@ -1073,88 +1003,59 @@ export default function App() {
           </div>
           
           <div className="faq-box border border-slate-200">
-            <div className="faq-gt">Global expansion fundamentals</div>
-            
-            {/* FAQ 1 */}
             <div className="faq-item">
               <button className={`faq-q ${openFaqIdx === 0 ? 'open' : ''}`} onClick={() => toggleFaq(0)}>
-                How to expand a business internationally from India?
+                How do I find a distributor for my product in the USA, UK or UAE?
                 <span className="faq-icon-wrapper">
                   <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${openFaqIdx === 0 ? 'rotate-180 text-[var(--teal)]' : 'text-slate-400'}`} />
                 </span>
               </button>
               <div className={`faq-a ${openFaqIdx === 0 ? 'open' : ''}`}>
-                <p>
-                  International expansion from India follows five core steps: (1) Market selection, (2) Legal structure — register a foreign entity, (3) Banking and finance, (4) Tax and compliance registration, (5) Market entry — find local distributors or agents. Connect Ventures handles all five steps through the 5C framework across 50+ countries.
-                </p>
-                <div className="faq-kw">
-                  Also searched: how to go global from India · international expansion strategy India
-                </div>
+                <p>Start with a written brief covering your product, margin structure, target channel and minimum order terms. A search then screens 50 to 200 candidate distributors down to 10 to 30 prospects, and a shortlist is introduced to you. First introductions usually take six to twelve weeks, depending on the market and category.</p>
               </div>
             </div>
-
-            {/* FAQ 2 */}
             <div className="faq-item">
               <button className={`faq-q ${openFaqIdx === 1 ? 'open' : ''}`} onClick={() => toggleFaq(1)}>
-                What is the Connect Ventures 5C framework?
+                Distributor, agent or own subsidiary: which suits my first export market?
                 <span className="faq-icon-wrapper">
                   <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${openFaqIdx === 1 ? 'rotate-180 text-[var(--teal)]' : 'text-slate-400'}`} />
                 </span>
               </button>
               <div className={`faq-a ${openFaqIdx === 1 ? 'open' : ''}`}>
-                <p>
-                  The 5C model covers: C1 Coaching, C2 Consulting (local representation, banking, legal), C3 Connecting (stakeholder hunt, investors), C4 Collaborating (IOR/EOR, deals), C5 Co-Creating (JV, co-investment). Unlike firms that specialise in one area, Connect Ventures delivers all five — the only true single-stop partner for any Indian business going global.
-                </p>
+                <p>A distributor buys and resells your goods, so it carries stock and credit risk but earns a larger margin. An agent only secures orders for a commission. A subsidiary gives full control but needs capital and people. Most Indian exporters begin with a distributor or agent and add a subsidiary once volumes justify it.</p>
               </div>
             </div>
-
-            <div className="faq-gt">Company incorporation abroad</div>
-
-            {/* FAQ 3 */}
             <div className="faq-item">
               <button className={`faq-q ${openFaqIdx === 2 ? 'open' : ''}`} onClick={() => toggleFaq(2)}>
-                Can an Indian company incorporate in the USA without visiting?
+                How much does a partner search cost, and what is a success fee?
                 <span className="faq-icon-wrapper">
                   <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${openFaqIdx === 2 ? 'rotate-180 text-[var(--teal)]' : 'text-slate-400'}`} />
                 </span>
               </button>
               <div className={`faq-a ${openFaqIdx === 2 ? 'open' : ''}`}>
-                <p>
-                  Yes — entirely. Any Indian citizen can incorporate a US LLC or C-Corp without a US visa, SSN, or travelling. State filing (1–5 days), EIN via IRS International, FinCEN BOI report, and bank account opening via Mercury or Relay. Total timeline: 7–14 business days.
-                </p>
-                <div className="faq-kw">
-                  Also searched: register company in USA from India · US LLC India
-                </div>
+                <p>Engagements run on a paid mandate: a small sign-up fee when the search begins, and the larger part of our fee payable only when you sign a partner we introduced. Exact amounts depend on the country, product and partner type, and are set out in a written mandate before any work starts.</p>
               </div>
             </div>
-
-            {/* FAQ 4 */}
             <div className="faq-item">
               <button className={`faq-q ${openFaqIdx === 3 ? 'open' : ''}`} onClick={() => toggleFaq(3)}>
-                What is Form 5472 and what happens if it isn't filed?
+                How do you vet a foreign partner before I meet them?
                 <span className="faq-icon-wrapper">
                   <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${openFaqIdx === 3 ? 'rotate-180 text-[var(--teal)]' : 'text-slate-400'}`} />
                 </span>
               </button>
               <div className={`faq-a ${openFaqIdx === 3 ? 'open' : ''}`}>
-                <p>
-                  Form 5472 is an IRS requirement for foreign-owned US single-member LLCs. Must be filed annually by April 15. <strong>The penalty for non-filing is $25,000 per form per year</strong> — one of the harshest penalties in US tax law. Connect Ventures includes Form 5472 filing in all annual compliance packages.
-                </p>
+                <p>We check legal registration, years in business, financial standing, brands carried, references from current suppliers and any litigation. For larger commitments, a due-diligence report adds credit, background and beneficial-ownership checks. You receive a short written note on each prospect before any meeting.</p>
               </div>
             </div>
-
-            {/* FAQ 5 */}
             <div className="faq-item">
               <button className={`faq-q ${openFaqIdx === 4 ? 'open' : ''}`} onClick={() => toggleFaq(4)}>
-                How do I start working with Connect Ventures?
+                What is the difference between Connect Ventures and Comply Globally?
                 <span className="faq-icon-wrapper">
                   <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${openFaqIdx === 4 ? 'rotate-180 text-[var(--teal)]' : 'text-slate-400'}`} />
                 </span>
               </button>
               <div className={`faq-a ${openFaqIdx === 4 ? 'open' : ''}`}>
-                <p>
-                  Fill the form above, call <a href="tel:+919999981613" className="text-teal2 font-semibold">+91 999 998 1613</a>, or schedule a call. During the free 30-minute consultation we understand your business and timeline — and send a written proposal with fixed-fee pricing within 48 hours. No commitment required.
-                </p>
+                <p>Connect Ventures finds customers, partners, places and capital for your business abroad. Comply Globally keeps your entities legally compliant, covering incorporation, tax, secretarial work, FEMA and payroll. Both belong to Connect Ventures Group under Chairman Dr. Anil Gupta, so one team coordinates both halves.</p>
               </div>
             </div>
           </div>
@@ -1202,7 +1103,7 @@ export default function App() {
             <div>
               <div className="footer-brand uppercase">CONNECT VENTURES</div>
               <p className="footer-desc">
-                India's premier global expansion partner. With our globalization partner Comply Globally, we serve 1,000+ businesses across 50+ countries through the proprietary 5C framework. Chairman: Dr. Anil Gupta.
+                Connect Ventures Group comprises Connect Ventures (business globalisation, TheConnectVentures.com), Comply Globally (global compliance, ComplyGlobally.com) and CV Capital (debt funding). Chairman: Dr. Anil Gupta.
               </p>
               <div className="mt-3.5 text-xs text-teal antialiased font-semibold">
                 www.theconnectventures.com · www.complyglobally.com
@@ -1211,52 +1112,52 @@ export default function App() {
             
             <div>
               <div className="footer-col-title">5C Services</div>
-              <a href="coaching.html" className="footer-link">C1 — Coaching</a>
-              <a href="consulting.html" className="footer-link">C2 — Consulting</a>
-              <a href="connecting.html" className="footer-link">C3 — Connecting</a>
-              <a href="collaboration.html" className="footer-link">C4 — Collaborating</a>
-              <a href="co-creation.html" className="footer-link">C5 — Co-Creating</a>
-              <a href="services.html" className="footer-link text-teal mt-1 font-semibold">All services →</a>
+              <a href="/coaching" className="footer-link">C1 — Coaching</a>
+              <a href="/consulting" className="footer-link">C2 — Consulting</a>
+              <a href="/connecting" className="footer-link">C3 — Connecting</a>
+              <a href="/collaboration" className="footer-link">C4 — Collaborating</a>
+              <a href="/co-creation" className="footer-link">C5 — Co-Creating</a>
+              <a href="/services" className="footer-link text-teal mt-1 font-semibold">All services →</a>
             </div>
             
             <div>
               <div className="footer-col-title">Expand to</div>
-              <a href="countries.html" className="footer-link">India to USA</a>
-              <a href="countries.html" className="footer-link">India to UK</a>
-              <a href="countries.html" className="footer-link">India to UAE</a>
-              <a href="countries.html" className="footer-link">India to Singapore</a>
-              <a href="countries.html" className="footer-link">India to Canada</a>
-              <a href="countries.html" className="footer-link text-teal mt-1 font-semibold">All 50+ countries →</a>
+              <a href="/countries" className="footer-link">India to USA</a>
+              <a href="/countries" className="footer-link">India to UK</a>
+              <a href="/countries" className="footer-link">India to UAE</a>
+              <a href="/countries" className="footer-link">India to Singapore</a>
+              <a href="/countries" className="footer-link">India to Canada</a>
+              <a href="/countries" className="footer-link text-teal mt-1 font-semibold">All 50+ countries →</a>
             </div>
             
             <div>
               <div className="footer-col-title">Company</div>
-              <a href="about.html" className="footer-link">About Us</a>
-              <a href="dr-anil-gupta.html" className="footer-link">Dr. Anil Gupta</a>
-              <a href="about.html#leadership" className="footer-link">Leadership team</a>
+              <a href="/about" className="footer-link">About Us</a>
+              <a href="/dr-anil-gupta" className="footer-link">Dr. Anil Gupta</a>
+              <a href="/about#leadership" className="footer-link">Leadership team</a>
               <a
-                href="resources.html#tools"
+                href="/resources#tools"
                 className="footer-link font-medium"
               >
                 Tools &amp; Calculators
               </a>
               <a
-                href="resources.html#guides"
+                href="/resources#guides"
                 className="footer-link font-medium"
               >
                 Trade Guides Library
               </a>
-              <a href="faq.html" className="footer-link">Knowledge &amp; FAQ</a>
+              <a href="/faq" className="footer-link">Knowledge &amp; FAQ</a>
               <a href="#contact" className="footer-link">Contact us</a>
             </div>
           </div>
           
           <div className="footer-bottom">
             <div className="footer-copy">
-              © 2025 Connect Ventures Inc USA. All rights reserved. | Chairman: Dr. Anil Gupta
+              © 2026 Connect Ventures Inc. and Connect Ventures Services Pvt Ltd.
             </div>
             <div className="footer-award">
-              🏆 Most Promising 2025 · ⭐ Top 10 — SiliconIndia
+              Most Promising Service Provider of the Year 2025, BC Business Connect
             </div>
           </div>
         </div>

@@ -1,6 +1,6 @@
 async function includePartial(selector, url) {
   const el = document.querySelector(selector);
-  if (!el) return;
+  if (!el || el.children.length) return;
   try {
     const res = await fetch(url);
     el.innerHTML = await res.text();
@@ -13,13 +13,15 @@ const hamburgerOpenSVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="
 const hamburgerCloseSVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>';
 
 document.addEventListener('DOMContentLoaded', async () => {
-  await includePartial('#site-header', 'partials/header.html');
-  await includePartial('#site-footer', 'partials/footer.html');
+  // The build writes the header and footer into each page (seo/build.ts); fetch only if it did not
+  await includePartial('#site-header', '/partials/header.html');
+  await includePartial('#site-footer', '/partials/footer.html');
 
-  // Mark current page's nav link active
-  const current = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-link[data-page]').forEach(link => {
-    if (link.dataset.page === current) link.classList.add('active');
+  // Mark the current section's nav link active
+  const here = window.location.pathname.replace(/\.html$/, '');
+  document.querySelectorAll('.site-nav .nav-link[href^="/"]').forEach(link => {
+    const to = link.getAttribute('href');
+    if (here === to || here.startsWith(to + '/')) link.classList.add('active');
   });
 
   // Hamburger open/close + icon swap

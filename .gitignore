@@ -6,3 +6,17 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Generated from seo/pack.json by seo/build.ts
+/services.html
+/find-partners.html
+/find-partners/
+/market-presence.html
+/market-presence/
+/go-to-market.html
+/go-to-market/
+/deals-capital.html
+/tools.html
+/tools/
+/marketplace/
+/projects/

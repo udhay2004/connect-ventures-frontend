@@ -257,7 +257,7 @@
           <input type="text" id="searchInput" placeholder="Search projects…" />
           <select id="industryFilter"><option value="">All Industries</option></select>
           <select id="countryFilter"><option value="">All Countries</option></select>
-          <span class="result-count" id="resultCount">Loading…</span>
+          <span class="result-count" id="resultCount"></span>
         </div>
       </div>
     </div>
@@ -265,7 +265,7 @@
     <!-- Cards -->
     <section class="projects-section">
       <div class="container">
-        <div class="projects-list" id="projectsList"></div>
+        <div class="projects-list" id="projectsList"><!-- listings:projects --></div>
       </div>
     </section>
   </div>
@@ -402,7 +402,7 @@
       resultCountEl.textContent = `${filtered.length} project${filtered.length === 1 ? '' : 's'}`;
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty-state"><div class="icon">∅</div><p>No projects match your filters. Try widening your search.</p></div>`;
+        listEl.innerHTML = allProjects.length ? `<div class="empty-state"><div class="icon">∅</div><p>No projects match your filters. Try widening your search.</p></div>` : `<p class="pk-empty">There are no open projects at the moment. Post yours and our team will connect you with the right counterparts.</p>`;
         return;
       }
 
@@ -413,7 +413,7 @@
           <div class="proj-card" data-slug="${escapeHtml(p.slug)}" tabindex="0" role="button">
             <div class="proj-main">
               <div class="proj-date">${formatDate(p.createdAt)}</div>
-              <div class="proj-title">${escapeHtml(p.title)}</div>
+              <a class="proj-title" href="/projects/${encodeURIComponent(p.slug)}" tabindex="-1">${escapeHtml(p.title)}</a>
               <div class="proj-tags">
                 <span class="proj-tag industry">${escapeHtml(p.industry)}</span>
                 <span class="proj-tag country">${escapeHtml(p.country)}</span>
@@ -427,12 +427,16 @@
 
       document.querySelectorAll('.proj-card').forEach(card => {
         const open = () => showDetail(card.dataset.slug);
-        card.addEventListener('click', open);
+        card.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); open(); });
         card.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
       });
     }
 
+
+    function setRobots(v) { const m = document.querySelector('meta[name="robots"]'); if (m) m.content = v; }
+
     function updateMetaTags(p) {
+      setRobots('index, follow');
       const base = 'https://theconnectventures.com';
       const url = `${base}/projects/${p.slug}`;
       const title = `${p.title} | Connect Ventures Projects`;
@@ -453,15 +457,16 @@
     }
 
     function resetMetaTags() {
+      setRobots('index, follow');
       const base = 'https://theconnectventures.com';
-      document.title = 'Projects & Opportunities | Connect Ventures';
+      document.title = 'Projects Seeking Partners & Investors | Connect Ventures';
       const setMeta = (selector, attr, value) => {
         const el = document.querySelector(selector);
         if (el) el.setAttribute(attr, value);
       };
-      setMeta('link[rel="canonical"]', 'href', `${base}/projects.html`);
+      setMeta('link[rel="canonical"]', 'href', `${base}/projects`);
       setMeta('meta[property="og:title"]', 'content', 'Projects & Opportunities | Connect Ventures');
-      setMeta('meta[property="og:url"]', 'content', `${base}/projects.html`);
+      setMeta('meta[property="og:url"]', 'content', `${base}/projects`);
       setMeta('meta[name="twitter:title"]', 'content', 'Projects & Opportunities | Connect Ventures');
     }
 
@@ -472,7 +477,7 @@
       return null;
     }
 
-    async function showDetail(slug) {
+    async function showDetail(slug, push = true) {
       listView.classList.add('hidden');
       detailView.classList.add('active');
       dossierContent.innerHTML = `<div class="empty-state"><p>Loading…</p></div>`;
@@ -483,9 +488,10 @@
         if (!res.ok) throw new Error('Not found');
         const p = await res.json();
         renderDossier(p);
-        history.pushState({ slug }, '', `/projects/${slug}`);
+        if (push) history.pushState({ slug }, '', `/projects/${slug}`);
         updateMetaTags(p);
       } catch (err) {
+        setRobots('noindex');
         dossierContent.innerHTML = `<div class="empty-state"><div class="icon">⚠</div><p>This project couldn't be found.</p></div>`;
       }
     }
@@ -520,10 +526,6 @@
             </div>
           </div>
           <div class="dossier-sidebar">
-            <div class="sidebar-field">
-              <div class="field-label">Company</div>
-              <div class="field-value">${escapeHtml(p.companyName)}</div>
-            </div>
             <div class="connect-box">
               <p>Interested in this opportunity? Reach out through Connect Ventures and our team will facilitate the introduction.</p>
               <button class="btn btn-primary btn-connect" id="connectBtn">Connect</button>
@@ -533,21 +535,21 @@
       `;
 
       document.getElementById('connectBtn').addEventListener('click', () => {
-        window.location.href = `mailto:partnerships@theconnectventures.com?subject=${encodeURIComponent('Re: ' + p.title)}`;
+        window.location.href = `mailto:partners@theconnectventures.com?subject=${encodeURIComponent('Re: ' + p.title)}`;
       });
     }
 
-    function showList() {
+    function showList(push = true) {
       detailView.classList.remove('active');
       listView.classList.remove('hidden');
-      history.pushState({}, '', '/projects.html');
+      if (push) history.pushState({}, '', '/projects');
       resetMetaTags();
     }
 
-    document.getElementById('backBtn').addEventListener('click', showList);
+    document.getElementById('backBtn').addEventListener('click', () => showList());
     window.addEventListener('popstate', () => {
       const slug = getSlugFromLocation();
-      if (slug) showDetail(slug); else showList();
+      if (slug) showDetail(slug, false); else showList(false);
     });
 
     document.getElementById('searchInput').addEventListener('input', e => { currentFilters.search = e.target.value; renderList(); });
@@ -603,7 +605,7 @@
     // Init
     fetchProjects();
     const initialSlug = getSlugFromLocation();
-    if (initialSlug) showDetail(initialSlug);
+    if (initialSlug) showDetail(initialSlug, false);
   </script>
   <script type="module" src="/src/chatWidget.ts"></script>
 

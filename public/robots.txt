@@ -1,8 +1,11 @@
 User-agent: *
 Allow: /
 
-# AI crawlers — explicitly allow for GEO/AIO visibility
+# AI crawlers are explicitly allowed
 User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User

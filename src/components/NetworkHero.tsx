@@ -19,12 +19,12 @@ export default function NetworkHero() {
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
 
   const regionsData: RegionNode[] = [
-    { id: 'na',        name: 'North America', sub: 'Local Presence',     desc: 'Agent • IOR • EOR',  lat: 38.0,  lon: -98.0,  color: '#00d4ff', dotType: 'cyan', offset: [-160, -45] },
-    { id: 'europe',    name: 'Europe',         sub: 'Business Expansion', desc: 'Seamless Growth',   lat: 50.0,  lon: 15.0,   color: '#fbbf24', dotType: 'gold', offset: [45,  -95] },
-    { id: 'me',        name: 'Middle East',    sub: 'Banking',            desc: 'UAE Free Zone',     lat: 25.0,  lon: 45.0,   color: '#00c9a7', dotType: 'teal', offset: [-155, 45] },
+    { id: 'na',        name: 'North America', sub: 'Distributors',       desc: 'Importers • 3PL',  lat: 38.0,  lon: -98.0,  color: '#00d4ff', dotType: 'cyan', offset: [-160, -45] },
+    { id: 'europe',    name: 'Europe',         sub: 'Partners',           desc: 'Buyers and dealers',   lat: 50.0,  lon: 15.0,   color: '#fbbf24', dotType: 'gold', offset: [45,  -95] },
+    { id: 'me',        name: 'Middle East',    sub: 'Distribution',       desc: 'Re-export hub',     lat: 25.0,  lon: 45.0,   color: '#00c9a7', dotType: 'teal', offset: [-155, 45] },
     { id: 'africa',    name: 'Africa',         sub: 'Market Entry',       desc: '50+ Countries',     lat: -2.0,  lon: 22.0,   color: '#fbbf24', dotType: 'gold', offset: [-45,  95] },
-    { id: 'asia',      name: 'Asia',           sub: 'Compliance',         desc: 'Singapore Pte',     lat: 18.0,  lon: 100.0,  color: '#10b981', dotType: 'emerald', offset: [135, -25] },
-    { id: 'australia', name: 'Australia',      sub: 'Expansion',          desc: 'UK Ltd Ready',      lat: -24.0, lon: 134.0,  color: '#0070f3', dotType: 'blue', offset: [65,   55] }
+    { id: 'asia',      name: 'Asia',           sub: 'Representation',     desc: 'Warehouses',     lat: 18.0,  lon: 100.0,  color: '#10b981', dotType: 'emerald', offset: [135, -25] },
+    { id: 'australia', name: 'Australia',      sub: 'Market Entry',       desc: 'Distributors',      lat: -24.0, lon: 134.0,  color: '#0070f3', dotType: 'blue', offset: [65,   55] }
   ];
 
   const earthRadius = 3.9;

@@ -2,10 +2,13 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {generatePages, seoPlugin} from './seo/build';
 
-export default defineConfig(() => {
+export default defineConfig(async () => {
+  // Hub, service and listing pages are written before the build lists its inputs
+  const generated = await generatePages();
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), seoPlugin()],
     build: {
       rollupOptions: {
         input: {
@@ -21,7 +24,7 @@ export default defineConfig(() => {
           contact: path.resolve(__dirname, 'contact.html'),
           countries: path.resolve(__dirname, 'countries.html'),
           faq: path.resolve(__dirname, 'faq.html'),
-          services: path.resolve(__dirname, 'services.html'),
+          ...Object.fromEntries(generated.map((f) => [f.replace(/\.html$/, ''), path.resolve(__dirname, f)])),
           projects: path.resolve(__dirname, 'projects.html'),
           marketplace: path.resolve(__dirname, 'marketplace.html'),
           partners: path.resolve(__dirname, 'partners.html'),
