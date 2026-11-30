@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
+import { briefMain, scorecardMain, toolsMain } from './tools';
 
 const root = path.resolve(import.meta.dirname, '..');
 const pack = JSON.parse(fs.readFileSync(path.join(root, 'seo/pack.json'), 'utf8'));
@@ -28,22 +29,24 @@ const extraMeta: Record<string, Meta> = {
   '/co-creation': { name: 'C5 Co-Creating', title: 'Joint Ventures & Co-Investment | C5 Co-Creating', description: 'C5 Co-Creating brings shared ownership and capital: co-investment, joint ventures, M&A and debt funding, offered selectively.' },
   '/projects': { name: 'Projects', title: 'Projects Seeking Partners & Investors | Connect Ventures', description: 'Live cross-border projects, reviewed before listing, open to qualified distributors, partners and investors.' },
   '/partners': { name: 'Become a Partner', title: 'Become a Partner | Connect Ventures', description: 'Join the Connect Ventures partner network. Tell us your markets and expertise and we will contact you when a mandate matches.' },
+  '/tools/partner-search-brief': { name: 'Partner Search Brief', title: 'Partner Search Brief | Connect Ventures', description: 'Tell us your product, market and ideal partner in a 15-minute brief and receive a written proposal within 48 hours. Free to submit.' },
+  '/tools/readiness-scorecard': { name: 'Readiness Scorecard', title: 'Global Expansion Readiness Scorecard | CV', description: 'Fifteen questions on the 5Cs. See in five minutes how ready your business is to sell abroad, with a recommended next step.' },
   '/resources': { name: 'Resources', title: 'Trade Guides & Calculators | Connect Ventures', description: 'Country trade guides and export calculators for Indian businesses planning to sell abroad.' },
 };
 const metaFor = (p: string): Meta | undefined => extraMeta[p] ?? pack.meta[p];
-// Pages that exist today. /insights, /tools and the country pages join once they have content.
+// Pages that exist today. /insights and the country pages join once they have content.
 const PUBLIC = ['/', '/services', '/find-partners', '/market-presence', '/go-to-market', '/deals-capital',
   '/find-partners/distributors', '/find-partners/india', '/market-presence/local-representative',
   '/market-presence/warehouse-3pl-sourcing', '/go-to-market/market-entry-strategy', '/marketplace', '/projects',
   '/countries', '/5c-model', '/coaching', '/consulting', '/connecting', '/collaboration', '/co-creation',
-  '/faq', '/about', '/dr-anil-gupta', '/contact', '/partners', '/resources'];
+  '/tools', '/tools/partner-search-brief', '/tools/readiness-scorecard', '/faq', '/about', '/dr-anil-gupta', '/contact', '/partners', '/resources'];
 const PARENT: Record<string, string> = {
   '/coaching': '/5c-model', '/consulting': '/5c-model', '/connecting': '/5c-model', '/collaboration': '/5c-model',
   '/co-creation': '/5c-model', '/marketplace': '/deals-capital', '/projects': '/deals-capital', '/dr-anil-gupta': '/about',
 };
 const SHORT: Record<string, string> = {
   '/find-partners': 'Find Partners', '/market-presence': 'Market Presence', '/go-to-market': 'Go-to-Market',
-  '/deals-capital': 'Deals and Capital', '/services': 'Services', '/countries': 'Countries', '/5c-model': 'The 5C Framework',
+  '/deals-capital': 'Deals and Capital', '/services': 'Services', '/countries': 'Countries', '/5c-model': 'The 5C Framework', '/tools': 'Tools',
 };
 const nameOf = (p: string) => SHORT[p] ?? metaFor(p)?.name ?? p;
 function trail(p: string): string[] {
@@ -132,19 +135,29 @@ function waText(p: string) {
 }
 // WhatsApp leaves the square brackets in for the visitor to fill in
 const waLink = (p: string) => `${WA}?text=${encodeURIComponent(waText(p))}`;
+// Where each call to action leads; anything else goes to the contact form
+const BRIEF = '/tools/partner-search-brief', SCORE = '/tools/readiness-scorecard';
+function ctaUrl(cta: string) {
+  if (/readiness/i.test(cta)) return SCORE;
+  if (/distributor search/i.test(cta)) return `${BRIEF}?type=Distributor`;
+  if (/search in India/i.test(cta)) return `${BRIEF}?market=India`;
+  if (/partner search/i.test(cta)) return BRIEF;
+  if (/browse/i.test(cta)) return '/marketplace';
+  return '/contact#leadForm';
+}
 const hero = (p: string, h1: string, lead: string, cta: string) => `<header class="pk-hero"><div class="pk-wrap">${crumbs(p)}<h1>${esc(h1)}</h1><p class="pk-lead">${esc(lead)}</p>
-<div class="pk-btns"><a class="btn btn-primary btn-lg" href="/contact#leadForm">${esc(cta)}</a><a class="btn btn-outline-white btn-lg" href="${waLink(p)}" target="_blank" rel="noopener">WhatsApp us</a></div>${strip}</div></header>`;
-const finalCta = `<section class="cta-banner"><div class="container"><h2 class="cta-title">Tell us where you want to go.</h2><p class="cta-desc">Share your product and your target market, and a Connect Ventures specialist will reply within four business hours with a realistic view of how to proceed.</p><div class="btn-group-center"><a href="/contact#leadForm" class="btn btn-primary btn-lg">Start a partner search</a><a href="${waLink('/')}" class="btn btn-outline-white btn-lg" target="_blank" rel="noopener">WhatsApp us</a></div></div></section>`;
-const shell = (main: string) => `<!DOCTYPE html>
+<div class="pk-btns"><a class="btn btn-primary btn-lg" href="${ctaUrl(cta)}">${esc(cta)}</a><a class="btn btn-outline-white btn-lg" href="${waLink(p)}" target="_blank" rel="noopener">WhatsApp us</a></div>${strip}</div></header>`;
+const finalCta = `<section class="cta-banner"><div class="container"><h2 class="cta-title">Tell us where you want to go.</h2><p class="cta-desc">Share your product and your target market, and a Connect Ventures specialist will reply within four business hours with a realistic view of how to proceed.</p><div class="btn-group-center"><a href="${BRIEF}" class="btn btn-primary btn-lg">Start a partner search</a><a href="${waLink('/')}" class="btn btn-outline-white btn-lg" target="_blank" rel="noopener">WhatsApp us</a></div></div></section>`;
+const shell = (main: string, tools = false) => `<!DOCTYPE html>
 <html lang="en-IN" class="notranslate"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/logo.png"><meta name="google" content="notranslate"><title></title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/global.css"><link rel="stylesheet" href="/assets/css/pack.css"></head>
+<link rel="stylesheet" href="/assets/css/global.css"><link rel="stylesheet" href="/assets/css/pack.css">${tools ? '<link rel="stylesheet" href="/assets/css/tools.css">' : ''}</head>
 <body><div id="site-header"></div>
 <main class="pk">${main}</main>
 <div id="site-footer"></div>
-<script src="/assets/js/include-partials.js" defer></script><script type="module" src="/src/chatWidget.ts"></script></body></html>
+<script src="/assets/js/include-partials.js" defer></script>${tools ? '<script src="/assets/js/form-guard.js" defer></script><script src="/assets/js/tools.js" defer></script>' : ''}<script type="module" src="/src/chatWidget.ts"></script></body></html>
 `;
 const cap = (x: string) => x[0].toUpperCase() + x.slice(1);
 const sentences = (s: string) => s.replace(/\.$/, '').split(/;\s+/).map(cap);
@@ -197,7 +210,12 @@ ${SILOS.map(([p, id, t, d], i) => `<section class="pk-sec${i % 2 ? ' pk-alt' : '
 ${handoffPanel('/services', 'Need an entity, tax or compliance support? Comply Globally, our sister firm, handles company formation, tax, secretarial and regulatory compliance in 50+ countries.')}${finalCta}`);
 
 export function generatePages(): string[] {
-  const out: Record<string, string> = { 'services.html': servicesPage() };
+  const out: Record<string, string> = {
+    'services.html': servicesPage(),
+    'tools.html': shell(toolsMain(crumbs('/tools'), (pack.meta['/tools'] as { h1: string }).h1) + finalCta, true),
+    'tools/partner-search-brief.html': shell(briefMain(crumbs(BRIEF)), true),
+    'tools/readiness-scorecard.html': shell(scorecardMain(crumbs(SCORE)), true),
+  };
   for (const p of Object.keys(pack.hubs)) out[`${p.slice(1)}.html`] = hubPage(p);
   for (const s of pack.services) if (!s.path.endsWith('/marketplace')) out[`${s.path.slice(1)}.html`] = servicePage(service(s.path)!);
   for (const [f, body] of Object.entries(out)) {

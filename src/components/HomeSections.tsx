@@ -9,7 +9,7 @@ const SILOS = [
   ['Do deals and raise capital', 'Buy or sell a business, form a joint venture, bring in investors or arrange debt funding through CV Capital.', '/deals-capital'],
 ];
 const STEPS = [
-  ['Brief', 'You tell us your product, margins, target market and the kind of partner you want.'],
+  ['Brief', 'You tell us your product, margins, target market and the kind of partner you want. The Partner Search Brief takes about 15 minutes.'],
   ['Search and screen', 'We identify 50 to 200 candidates and narrow them to 10 to 30 prospects after checking registration, track record, references and fit.'],
   ['Introductions', 'A shortlist of qualified partners is introduced to you, each with a short briefing note. First introductions typically follow in six to twelve weeks.'],
   ['Meetings and negotiation', 'We arrange the meetings and support the commercial discussion, up to a signed agreement.'],
@@ -52,7 +52,7 @@ export function HomeOffer() {
           </ol>
           <h2>You pay mainly for results</h2>
           <p>Our partner-search engagements run on a written mandate: a small sign-up fee when the search begins, and the larger part of our fee only when you sign a partner we introduced. The amounts depend on the country, product and partner type, and are agreed in writing before work starts.</p>
-          <a className="pk-btn" href="#contact">Start a partner search</a>
+          <a className="pk-btn" href="/tools/partner-search-brief">Start a partner search</a>
         </div>
       </section>
     </div>

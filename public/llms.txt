@@ -27,6 +27,10 @@
 - [Countries](https://theconnectventures.com/countries): markets covered
 - [FAQ](https://theconnectventures.com/faq): finding distributors, fees, vetting and timelines
 
+## Tools
+- [Partner Search Brief](https://theconnectventures.com/tools/partner-search-brief): tell us who you need to meet
+- [Readiness Scorecard](https://theconnectventures.com/tools/readiness-scorecard): 15 questions on the 5Cs
+
 ## About
 - [About](https://theconnectventures.com/about): the group and its promises
 - [Dr. Anil Gupta](https://theconnectventures.com/dr-anil-gupta): Chairman

@@ -381,15 +381,16 @@ export default function App() {
                 <a href="/about" className="nav-link nav-dropdown-item" onClick={() => setMenuOpen(false)}>Our Story</a>
                 <a href="/dr-anil-gupta" className="nav-link nav-dropdown-item" onClick={() => setMenuOpen(false)}>Dr. Anil Gupta</a>
                 <a href="/5c-model" className="nav-link nav-dropdown-item" onClick={() => setMenuOpen(false)}>The 5C Framework</a>
+                <a href="/tools" className="nav-link nav-dropdown-item" onClick={() => setMenuOpen(false)}>Free Tools</a>
                 <a href="/resources" className="nav-link nav-dropdown-item" onClick={() => setMenuOpen(false)}>Resources</a>
                 <a href="/partners" className="nav-link nav-dropdown-item" onClick={() => setMenuOpen(false)}>Become a Partner</a>
                 <a href="/contact" className="nav-link nav-dropdown-item" onClick={() => setMenuOpen(false)}>Contact</a>
               </div>
             </div>
-            <a href="#contact" className="nav-link nav-links-cta" onClick={() => setMenuOpen(false)}>Start a Partner Search</a>
+            <a href="/tools/partner-search-brief" className="nav-link nav-links-cta" onClick={() => setMenuOpen(false)}>Start a Partner Search</a>
           </div>
           
-          <a href="#contact" className="nav-cta btn-shimmer">
+          <a href="/tools/partner-search-brief" className="nav-cta btn-shimmer">
             Start a Partner Search
           </a>
         </div>
@@ -447,12 +448,12 @@ export default function App() {
             </p>
 
             <div className="hero-btns in" id="hero-btns">
-              <a href="#contact" className="btn-hero-primary btn-shimmer block text-center">
+              <a href="/tools/partner-search-brief" className="btn-hero-primary btn-shimmer block text-center">
                 Start a partner search &nbsp;→
               </a>
-              <a href="#services" className="btn-hero-secondary btn-shimmer text-center" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+              <a href="/tools/readiness-scorecard" className="btn-hero-secondary btn-shimmer text-center" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                 <Briefcase className="w-4 h-4" />
-                Explore Services
+                Check your readiness in 5 minutes
               </a>
             </div>
 
