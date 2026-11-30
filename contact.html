@@ -629,7 +629,13 @@
     const resetFormBtn = document.getElementById('resetFormBtn');
 
     // Market passed from the countries page, and the note for compliance enquiries
-    const market = new URLSearchParams(location.search).get('market');
+    const params = new URLSearchParams(location.search);
+    // Listing pages pass the title they were opened from
+    if (params.get('ref')) {
+      document.getElementById('cf-msg').value = 'About the ' + (params.get('kind') === 'project' ? 'project' : 'business') + ': ' + params.get('ref').slice(0, 200) + '. ';
+      if (params.get('kind') === 'listing') document.getElementById('cf-svc').value = 'Buy, sell or merge a business';
+    }
+    const market = params.get('market');
     if (market) {
       const sel = document.getElementById('cf-country');
       const alias = { 'United States': 'USA', 'United Kingdom': 'UK', 'United Arab Emirates': 'UAE' };

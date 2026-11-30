@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
+import { fetchItems, itemCards, itemMain, itemMeta, type Item } from './listings';
 import { briefMain, scorecardMain, toolsMain } from './tools';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -33,7 +34,12 @@ const extraMeta: Record<string, Meta> = {
   '/tools/readiness-scorecard': { name: 'Readiness Scorecard', title: 'Global Expansion Readiness Scorecard | CV', description: 'Fifteen questions on the 5Cs. See in five minutes how ready your business is to sell abroad, with a recommended next step.' },
   '/resources': { name: 'Resources', title: 'Trade Guides & Calculators | Connect Ventures', description: 'Country trade guides and export calculators for Indian businesses planning to sell abroad.' },
 };
-const metaFor = (p: string): Meta | undefined => extraMeta[p] ?? pack.meta[p];
+let items: Item[] = [];
+const itemAt = (p: string) => items.find((i) => i.path === p);
+const metaFor = (p: string): Meta | undefined => {
+  const item = itemAt(p);
+  return item ? itemMeta(item) : extraMeta[p] ?? pack.meta[p];
+};
 // Pages that exist today. /insights and the country pages join once they have content.
 const PUBLIC = ['/', '/services', '/find-partners', '/market-presence', '/go-to-market', '/deals-capital',
   '/find-partners/distributors', '/find-partners/india', '/market-presence/local-representative',
@@ -99,6 +105,11 @@ function graph(p: string) {
   if (p !== '/') g.push({
     '@type': 'BreadcrumbList',
     itemListElement: trail(p).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c === '/' ? 'Home' : nameOf(c), item: HOST + c })),
+  });
+  const listed = items.filter((i) => `/${i.kind}` === p);
+  if (listed.length) g.push({
+    '@type': 'ItemList',
+    itemListElement: listed.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: i.title, url: HOST + i.path })),
   });
   const svc = service(p);
   if (svc) g.push({
@@ -209,7 +220,11 @@ const servicesPage = () => shell(`${hero('/services', (pack.meta['/services'] as
 ${SILOS.map(([p, id, t, d], i) => `<section class="pk-sec${i % 2 ? ' pk-alt' : ''}" id="${id}"><div class="pk-wrap"><h2><a href="${p}">${esc(t)}</a></h2><p class="pk-sub">${esc(d)}</p><ul class="pk-links">${children(p).map((c) => `<li><a href="${c.live ? c.path : `${p}#${anchor(c)}`}">${esc(c.h1)}</a></li>`).join('')}</ul></div></section>`).join('')}
 ${handoffPanel('/services', 'Need an entity, tax or compliance support? Comply Globally, our sister firm, handles company formation, tax, secretarial and regulatory compliance in 50+ countries.')}${finalCta}`);
 
-export function generatePages(): string[] {
+const listingPage = (i: Item) => shell(itemMain(i, esc, crumbs(i.path)) + (i.kind === 'marketplace' ? handoffPanel(i.path) : '') + finalCta)
+  .replace('<script src="/assets/js/include-partials.js" defer></script>', '<script src="/assets/js/include-partials.js" defer></script><script src="/assets/js/listing.js" defer></script>');
+
+export async function generatePages(): Promise<string[]> {
+  items = await fetchItems();
   const out: Record<string, string> = {
     'services.html': servicesPage(),
     'tools.html': shell(toolsMain(crumbs('/tools'), (pack.meta['/tools'] as { h1: string }).h1) + finalCta, true),
@@ -218,13 +233,16 @@ export function generatePages(): string[] {
   };
   for (const p of Object.keys(pack.hubs)) out[`${p.slice(1)}.html`] = hubPage(p);
   for (const s of pack.services) if (!s.path.endsWith('/marketplace')) out[`${s.path.slice(1)}.html`] = servicePage(service(s.path)!);
-  for (const [f, body] of Object.entries(out)) {
-    if (/\[(CONFIRM|INSERT|DATA)/.test(body)) throw new Error(`Unconfirmed placeholder left in ${f}`);
+  // listings withdrawn since the last local build must not linger
+  for (const d of ['marketplace', 'projects']) fs.rmSync(path.join(root, d), { recursive: true, force: true });
+  const pages = Object.fromEntries(items.map((i) => [`${i.path.slice(1)}.html`, listingPage(i)]));
+  for (const [f, body] of Object.entries({ ...out, ...pages })) {
+    if (!(f in pages) && /\[(CONFIRM|INSERT|DATA)/.test(body)) throw new Error(`Unconfirmed placeholder left in ${f}`);
     const abs = path.join(root, f);
     fs.mkdirSync(path.dirname(abs), { recursive: true });
     if (!fs.existsSync(abs) || fs.readFileSync(abs, 'utf8') !== body) fs.writeFileSync(abs, body);
   }
-  return Object.keys(out);
+  return [...Object.keys(out), ...Object.keys(pages)];
 }
 
 // ---- FAQ page: list, filter tabs and FAQPage schema all come from pack.json, so counts always match ----
@@ -268,6 +286,10 @@ export function seoPlugin(): Plugin {
           .replace('<div id="site-header"></div>', () => `<div id="site-header">${partial('header.html')}</div>`)
           .replace('<div id="site-footer"></div>', () => `<div id="site-footer">${partial('footer.html')}</div>`)
           .replace('<!-- handoff -->', () => handoffPanel(p));
+        for (const kind of ['marketplace', 'projects'] as const) {
+          const own = p === `/${kind}` ? items.filter((i) => i.kind === kind) : [];
+          html = html.replace(`<!-- listings:${kind} -->`, () => (own.length ? `<div class="pk pk-grid">${itemCards(own, esc)}</div>` : kind === 'projects' ? '<p class="pk-empty">There are no open projects at the moment. Post yours and our team will connect you with the right counterparts.</p>' : ''));
+        }
         if (p === '/faq') {
           const f = faqMarkup();
           html = html.replace('<!-- faq:tabs -->', () => f.tabs).replace('<!-- faq:list -->', () => f.list);
@@ -281,7 +303,7 @@ export function seoPlugin(): Plugin {
     },
     generateBundle() {
       const day = new Date().toISOString().slice(0, 10);
-      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PUBLIC.map((p) => `  <url><loc>${HOST}${p}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n` });
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...PUBLIC.map((p) => [p, day]), ...items.map((i) => [i.path, i.updated || day])].map(([p, d]) => `  <url><loc>${HOST}${p}</loc><lastmod>${d}</lastmod></url>`).join('\n')}\n</urlset>\n` });
     },
   };
 }

@@ -66,3 +66,12 @@ body > .pk-handoff-sec { padding-top:56px; }
   .pk-handoff-sec { padding-bottom:48px; }
   .pk-btns .btn { width:100%; }
 }
+.pk-glance { margin:0 0 20px; }
+.pk-glance div { display:flex; justify-content:space-between; gap:20px; padding:11px 0; border-bottom:1px solid var(--pk-line); }
+.pk-glance dt { color:var(--pk-muted); }
+.pk-glance dd { margin:0; font-weight:700; text-align:right; overflow-wrap:anywhere; }
+.pk .pk-hero h1 { overflow-wrap:anywhere; }
+.pk .pk-card h2.pk-card-h { font-size:19px; margin:0 0 10px; }
+.pk-card > span { font-size:13.5px; color:var(--pk-muted); }
+.listings-grid > .pk-grid { grid-column:1 / -1; }
+.pk-empty { color:#475569; padding:24px 0; }

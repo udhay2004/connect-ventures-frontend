@@ -4,10 +4,9 @@ import path from 'path';
 import {defineConfig} from 'vite';
 import {generatePages, seoPlugin} from './seo/build';
 
-// Hub and service pages written from seo/pack.json before the build lists its inputs
-const generated = generatePages();
-
-export default defineConfig(() => {
+export default defineConfig(async () => {
+  // Hub, service and listing pages are written before the build lists its inputs
+  const generated = await generatePages();
   return {
     plugins: [react(), tailwindcss(), seoPlugin()],
     build: {
