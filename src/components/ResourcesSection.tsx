@@ -386,6 +386,8 @@ export default function ResourcesSection() {
           country: gateForm.country,
           phone: gateForm.phone,
           guideCountry: selectedGuide.country,
+          // Checked by the backend spam guard: this form has no honeypot, so only the page-open time
+          _t: Math.round(performance.now()),
         }),
       });
 
