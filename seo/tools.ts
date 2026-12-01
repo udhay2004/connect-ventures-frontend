@@ -92,9 +92,11 @@ ${QUESTIONS.map(([c, qs]) => `<section class="tl-group" data-c="${c}"><h2>${c}</
 
 export function toolsMain(crumbs: string, h1: string) {
   const c = (to: string, t: string, d: string, go: string) => `<article class="pk-card"><h3><a href="${to}">${t}</a></h3><p>${d}</p><a class="pk-go" href="${to}">${go} →</a></article>`;
-  return `<header class="pk-hero tl-hero"><div class="pk-wrap">${crumbs}<h1>${esc(h1)}</h1><p class="pk-lead">Check whether your business is ready for a new market, then tell us who you need to meet there.</p></div></header>
+  return `<header class="pk-hero tl-hero"><div class="pk-wrap">${crumbs}<h1>${esc(h1)}</h1><p class="pk-lead">Check whether your business is ready for a new market, tell us who you need to meet there, and vet a partner before you sign.</p></div></header>
 <section class="pk-sec"><div class="pk-wrap"><h2>Choose where to start</h2><div class="pk-grid">
 ${c('/tools/readiness-scorecard', 'Readiness Scorecard', 'Fifteen questions on the 5Cs, scored instantly, with one recommended next step.', 'Check your readiness')}
 ${c('/tools/partner-search-brief', 'Partner Search Brief', 'A 15-minute brief on your product, your market and the partner you want. Free to submit.', 'Start a partner search')}
+${c('/tools/partner-vetting-checklist', 'Partner Vetting Checklist', 'Forty checks before you sign with a foreign partner. Mark each one and save the result as a PDF.', 'Vet a partner')}
+${c('/tools/distributor-term-sheet', 'Distributor Term Sheet', 'The 15 points to settle with a distributor before the agreement is drafted.', 'Open the term sheet')}
 </div></div></section>`;
 }

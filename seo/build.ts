@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { fetchItems, itemCards, itemMain, itemMeta, type Item } from './listings';
+import { checklistMain, TERM_NOTE, termSheetMain } from './documents';
 import { briefMain, scorecardMain, toolsMain } from './tools';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -32,6 +33,8 @@ const extraMeta: Record<string, Meta> = {
   '/partners': { name: 'Become a Partner', title: 'Become a Partner | Connect Ventures', description: 'Join the Connect Ventures partner network. Tell us your markets and expertise and we will contact you when a mandate matches.' },
   '/tools/partner-search-brief': { name: 'Partner Search Brief', title: 'Partner Search Brief | Connect Ventures', description: 'Tell us your product, market and ideal partner in a 15-minute brief and receive a written proposal within 48 hours. Free to submit.' },
   '/tools/readiness-scorecard': { name: 'Readiness Scorecard', title: 'Global Expansion Readiness Scorecard | CV', description: 'Fifteen questions on the 5Cs. See in five minutes how ready your business is to sell abroad, with a recommended next step.' },
+  '/tools/partner-vetting-checklist': { name: 'Partner Vetting Checklist', title: 'Partner Vetting Checklist: 40 Checks | Connect Ventures', description: 'Forty checks on identity, finances, capability, compliance and commercial fit before you sign with a foreign distributor or partner.' },
+  '/tools/distributor-term-sheet': { name: 'Distributor Term Sheet', title: 'Distributor Agreement Term Sheet | Connect Ventures', description: 'The 15 commercial points to settle with an overseas distributor before drafting the agreement. Fill it in and save it as a PDF.' },
   '/resources': { name: 'Resources', title: 'Trade Guides & Calculators | Connect Ventures', description: 'Country trade guides and export calculators for Indian businesses planning to sell abroad.' },
 };
 let items: Item[] = [];
@@ -45,7 +48,7 @@ const PUBLIC = ['/', '/services', '/find-partners', '/market-presence', '/go-to-
   '/find-partners/distributors', '/find-partners/india', '/market-presence/local-representative',
   '/market-presence/warehouse-3pl-sourcing', '/go-to-market/market-entry-strategy', '/marketplace', '/projects',
   '/countries', '/5c-model', '/coaching', '/consulting', '/connecting', '/collaboration', '/co-creation',
-  '/tools', '/tools/partner-search-brief', '/tools/readiness-scorecard', '/faq', '/about', '/dr-anil-gupta', '/contact', '/partners', '/resources'];
+  '/tools', '/tools/partner-search-brief', '/tools/readiness-scorecard', '/tools/partner-vetting-checklist', '/tools/distributor-term-sheet', '/faq', '/about', '/dr-anil-gupta', '/contact', '/partners', '/resources'];
 const PARENT: Record<string, string> = {
   '/coaching': '/5c-model', '/consulting': '/5c-model', '/connecting': '/5c-model', '/collaboration': '/5c-model',
   '/co-creation': '/5c-model', '/marketplace': '/deals-capital', '/projects': '/deals-capital', '/dr-anil-gupta': '/about',
@@ -159,7 +162,7 @@ function ctaUrl(cta: string) {
 const hero = (p: string, h1: string, lead: string, cta: string) => `<header class="pk-hero"><div class="pk-wrap">${crumbs(p)}<h1>${esc(h1)}</h1><p class="pk-lead">${esc(lead)}</p>
 <div class="pk-btns"><a class="btn btn-primary btn-lg" href="${ctaUrl(cta)}">${esc(cta)}</a><a class="btn btn-outline-white btn-lg" href="${waLink(p)}" target="_blank" rel="noopener">WhatsApp us</a></div>${strip}</div></header>`;
 const finalCta = `<section class="cta-banner"><div class="container"><h2 class="cta-title">Tell us where you want to go.</h2><p class="cta-desc">Share your product and your target market, and a Connect Ventures specialist will reply within four business hours with a realistic view of how to proceed.</p><div class="btn-group-center"><a href="${BRIEF}" class="btn btn-primary btn-lg">Start a partner search</a><a href="${waLink('/')}" class="btn btn-outline-white btn-lg" target="_blank" rel="noopener">WhatsApp us</a></div></div></section>`;
-const shell = (main: string, tools = false) => `<!DOCTYPE html>
+const shell = (main: string, tools: '' | 'tools' | 'documents' = '') => `<!DOCTYPE html>
 <html lang="en-IN" class="notranslate"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/assets/logo.png"><meta name="google" content="notranslate"><title></title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -168,7 +171,7 @@ const shell = (main: string, tools = false) => `<!DOCTYPE html>
 <body><div id="site-header"></div>
 <main class="pk">${main}</main>
 <div id="site-footer"></div>
-<script src="/assets/js/include-partials.js" defer></script>${tools ? '<script src="/assets/js/form-guard.js" defer></script><script src="/assets/js/tools.js" defer></script>' : ''}<script type="module" src="/src/chatWidget.ts"></script></body></html>
+<script src="/assets/js/include-partials.js" defer></script>${tools ? `<script src="/assets/js/form-guard.js" defer></script><script src="/assets/js/${tools}.js" defer></script>` : ''}<script type="module" src="/src/chatWidget.ts"></script></body></html>
 `;
 const cap = (x: string) => x[0].toUpperCase() + x.slice(1);
 const sentences = (s: string) => s.replace(/\.$/, '').split(/;\s+/).map(cap);
@@ -195,7 +198,7 @@ function servicePage(s: Svc) {
 <section class="pk-sec"><div class="pk-wrap pk-two"><div><h2>What you get</h2>${list(sentences(s['What you get']))}</div><div><h2>What we need from you</h2>${list(sentences(s['What we need from you']))}</div></div></section>
 <section class="pk-sec pk-alt"><div class="pk-wrap"><h2>How it works</h2><ol class="pk-steps">${steps(s['How it works']).map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
 <dl class="pk-facts"><div><dt>Typical timeline</dt><dd>${esc(s['Typical timeline'])}</dd></div><div><dt>How it is paid</dt><dd>${esc(s['How it is paid'])}</dd></div></dl></div></section>
-<section class="pk-sec"><div class="pk-wrap"><h2>Questions founders ask</h2>${s.FAQs.map(([q, a]) => `<div class="pk-qa"><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('')}
+<section class="pk-sec"><div class="pk-wrap"><h2>Questions founders ask</h2>${s.FAQs.map(([q, a]) => `<div class="pk-qa"><h3>${esc(q)}</h3><p>${esc(a).replace('Distributor Agreement Term Sheet', '<a class="pk-go" href="/tools/distributor-term-sheet">Distributor Agreement Term Sheet</a>')}</p></div>`).join('')}
 <p class="pk-rel">Related: <a href="${hub}">${esc(nameOf(hub))}</a>${related.map((r) => ` · <a href="${r.path}">${esc(r.h1)}</a>`).join('')} · <a href="/countries">Countries we cover</a></p></div></section>
 ${handoffPanel(s.path, s['Hand-off panel'])}${finalCta}`);
 }
@@ -227,9 +230,11 @@ export async function generatePages(): Promise<string[]> {
   items = await fetchItems();
   const out: Record<string, string> = {
     'services.html': servicesPage(),
-    'tools.html': shell(toolsMain(crumbs('/tools'), (pack.meta['/tools'] as { h1: string }).h1) + finalCta, true),
-    'tools/partner-search-brief.html': shell(briefMain(crumbs(BRIEF)), true),
-    'tools/readiness-scorecard.html': shell(scorecardMain(crumbs(SCORE)), true),
+    'tools.html': shell(toolsMain(crumbs('/tools'), (pack.meta['/tools'] as { h1: string }).h1) + finalCta, 'tools'),
+    'tools/partner-search-brief.html': shell(briefMain(crumbs(BRIEF)), 'tools'),
+    'tools/readiness-scorecard.html': shell(scorecardMain(crumbs(SCORE)), 'tools'),
+    'tools/partner-vetting-checklist.html': shell(checklistMain(crumbs('/tools/partner-vetting-checklist')) + handoffPanel('/tools/partner-vetting-checklist') + finalCta, 'documents'),
+    'tools/distributor-term-sheet.html': shell(termSheetMain(crumbs('/tools/distributor-term-sheet')) + handoffPanel('/tools/distributor-term-sheet', TERM_NOTE) + finalCta, 'documents'),
   };
   for (const p of Object.keys(pack.hubs)) out[`${p.slice(1)}.html`] = hubPage(p);
   for (const s of pack.services) if (!s.path.endsWith('/marketplace')) out[`${s.path.slice(1)}.html`] = servicePage(service(s.path)!);
