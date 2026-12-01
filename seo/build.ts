@@ -11,7 +11,7 @@ import { briefMain, scorecardMain, toolsMain } from './tools';
 
 const root = path.resolve(import.meta.dirname, '..');
 const pack = JSON.parse(fs.readFileSync(path.join(root, 'seo/pack.json'), 'utf8'));
-export const HOST = 'https://theconnectventures.com';
+export const HOST = 'https://www.theconnectventures.com';
 const CG = 'https://complyglobally.com';
 const WA = 'https://wa.me/919999981613';
 
