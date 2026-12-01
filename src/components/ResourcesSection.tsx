@@ -326,7 +326,7 @@ export function ResourcesDrawer({ isOpen, onClose }) {
               <div>
                 <p className="text-[11px] font-bold text-[#00c9a7] uppercase tracking-[0.22em] mb-1">Knowledge & Intelligence Suite</p>
                 <h2 className="text-[26px] sm:text-[30px] font-extrabold text-white leading-tight">
-                  Compliance & Fiscal <em className="not-italic text-[#00c9a7]">Resources</em>
+                  Trade guides and <em className="not-italic text-[#00c9a7]">calculators</em>
                 </h2>
               </div>
             </div>
@@ -538,7 +538,7 @@ export default function ResourcesSection() {
                 <p className="text-[11px] font-bold text-[#009e86] uppercase tracking-[0.2em] mb-3">Free resource library</p>
                 <h3 className="text-[28px] font-bold text-slate-900 mb-3">Global Trade Guides</h3>
                 <p className="text-[14px] text-slate-600 max-w-xl leading-relaxed">
-                  {downloadableGuides.length} country-specific compliance guides, updated for 2026. Fill in your details for instant access — no account needed.
+                  {downloadableGuides.length} country guides. Fill in your details for instant access — no account needed.
                 </p>
               </div>
               <div className="relative w-full md:w-[280px] flex-shrink-0">
@@ -596,7 +596,7 @@ export default function ResourcesSection() {
                                 </div>
                                 <h5 className="text-[16px] font-bold text-slate-900 mb-1.5">{guide.country}</h5>
                                 <p className="text-[13px] text-slate-500 leading-relaxed">
-                                  Tariffs, entity setup, and compliance requirements for market entry.
+                                  A starting guide to market entry.
                                 </p>
                               </div>
                               <button onClick={() => handleOpenGate(guide)}
@@ -772,7 +772,7 @@ export default function ResourcesSection() {
                     {/* Card 2: Toggles */}
                     <Card>
                       <CardBody>
-                        <SectionHeading step="2" title="Compliance & Cost Offsets"
+                        <SectionHeading step="2" title="Cost Offsets"
                           helper="Toggle US surcharges and select Indian incentives you intend to claim."
                           tone="blue"
                         />
@@ -782,9 +782,9 @@ export default function ResourcesSection() {
                               Applies on entry to the US
                             </p>
                             <ToggleRow checked={applyS122} onChange={setApplyS122}
-                              label="Section 122 Surcharge (10%)" sub="US interim regulatory surcharge on CIF value"/>
+                              label="US additional duty (10%)" sub="Rates changed in 2026: check hts.usitc.gov. Applied on CIF value"/>
                             <ToggleRow checked={applyProposedForcedLabor} onChange={setApplyProposedForcedLabor}
-                              label="Forced-Labour Duty (12.5%)" sub="Proposed compliance duty — not yet enacted"/>
+                              label="Forced-Labour Duty (12.5%)" sub="Check whether this applies before quoting"/>
                             <ToggleRow checked={useUsDrawback} onChange={setUseUsDrawback}
                               label="US Duty Drawback (99%)" sub="Recovery available only when goods are re-exported"
                               disabled={reExported==="No"}/>
@@ -850,7 +850,7 @@ export default function ResourcesSection() {
                       <table className="w-full border-collapse">
                         <tbody className="divide-y divide-[#f8f9fb]">
                           <TableRow label="US MFN Import Duty"       sub={`${(usMfnRate*100).toFixed(1)}% on CIF`} val={usd(usImportDuty)} kind="cost"/>
-                          <TableRow label="Section 122 Surcharge"    val={usd(customS122Amt)}    kind="cost"/>
+                          <TableRow label="US additional duty"    val={usd(customS122Amt)}    kind="cost"/>
                           <TableRow label="Forced-Labour Duty"       val={usd(forcedLaborAmt)}   kind="cost"/>
                           <TableRow label="Merchandise Processing"   sub="0.3464% of CIF" val={usd(mpfAmt)} kind="cost"/>
                           {shippingModeT1 === "Sea" && (

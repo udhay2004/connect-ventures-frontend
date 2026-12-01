@@ -5,8 +5,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function track(event, data) {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push(Object.assign({ event: event, source_page: document.referrer ? document.referrer.split('?')[0] : 'direct' }, data));
+    if (window.cvTrack) window.cvTrack(event, Object.assign({ source_page: document.referrer ? document.referrer.split('?')[0] : 'direct' }, data));
   }
   function showError(el, msg) { el.textContent = msg; el.hidden = !msg; }
   function reveal(el) { el.hidden = false; var h = $('h2', el); if (h) h.focus(); el.scrollIntoView({ block: 'start' }); }

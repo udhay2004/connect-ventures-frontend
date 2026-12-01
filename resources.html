@@ -326,8 +326,8 @@
   <section class="res-hero">
     <div class="container">
       <span class="eyebrow">Knowledge &amp; intelligence suite</span>
-      <h1>Compliance &amp; fiscal <em>resources</em>, built for operators</h1>
-      <p class="lead">Sixteen country-specific trade guides and two interactive calculators — the same tools our advisory team uses with clients — free to access, updated for 2026.</p>
+      <h1>Trade guides and <em>export calculators</em></h1>
+      <p class="lead">Sixteen country-specific trade guides and two interactive calculators — free to use.</p>
       <div class="hero-stats">
         <div class="hero-stat"><val>16</val><span>Country guides</span></div>
         <div class="hero-stat"><val>2</val><span>Interactive tools</span></div>
@@ -380,7 +380,7 @@
           <div class="glow"></div>
           <span class="featured-badge">Trade Guide · Most downloaded</span>
           <h3>United States Market Entry Guide</h3>
-          <p>Entity setup, EIN &amp; FinCEN filing, sales tax nexus and banking — the complete US playbook.</p>
+          <p>A starting guide to entering the United States market.</p>
           <span class="featured-cta">Download guide →</span>
         </a>
       </div>
@@ -430,8 +430,8 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <h2>Trade &amp; compliance guides</h2>
-          <p>Entity setup, tax, and market-entry requirements for 16 countries — free download, no account needed.</p>
+          <h2>Trade guides</h2>
+          <p>Market-entry guides for 16 countries. Free download.</p>
         </div>
         <div class="pill-group" id="regionPills">
           <button class="pill active" data-region="all">All regions</button>
@@ -513,7 +513,7 @@
       <div class="calc-head">
         <div>
           <div class="calc-head-label">Knowledge &amp; Intelligence Suite</div>
-          <h2>Compliance &amp; Fiscal Calculators</h2>
+          <h2>Export Calculators</h2>
         </div>
         <button class="calc-close" id="calcClose" aria-label="Close">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
@@ -563,13 +563,13 @@
 
           <div class="calc-card"><div class="calc-card-body">
             <div class="step">Step 2</div>
-            <h4 class="calc-h">Compliance &amp; Cost Offsets</h4>
+            <h4 class="calc-h">Cost Offsets</h4>
             <p class="calc-helper">Toggle US surcharges and select Indian incentives you intend to claim.</p>
             <div class="calc-grid-2">
               <div>
                 <div class="calc-toggle-col-label">Applies on entry to the US</div>
-                <div class="calc-toggle-row"><button class="calc-switch on" id="tS122"><span class="knob"></span></button><span class="calc-toggle-text"><span class="t-label">Section 122 Surcharge (10%)</span><span class="t-sub">US interim regulatory surcharge on CIF value</span></span></div>
-                <div class="calc-toggle-row"><button class="calc-switch" id="tForcedLabor"><span class="knob"></span></button><span class="calc-toggle-text"><span class="t-label">Forced-Labour Duty (12.5%)</span><span class="t-sub">Proposed compliance duty — not yet enacted</span></span></div>
+                <div class="calc-toggle-row"><button class="calc-switch on" id="tS122"><span class="knob"></span></button><span class="calc-toggle-text"><span class="t-label">US additional duty (10%)</span><span class="t-sub">Rates changed in 2026: check hts.usitc.gov before quoting</span></span></div>
+                <div class="calc-toggle-row"><button class="calc-switch" id="tForcedLabor"><span class="knob"></span></button><span class="calc-toggle-text"><span class="t-label">Forced-Labour Duty (12.5%)</span><span class="t-sub">Check whether this applies before quoting</span></span></div>
                 <div class="calc-toggle-row" id="tUsDrawbackRow"><button class="calc-switch" id="tUsDrawback"><span class="knob"></span></button><span class="calc-toggle-text"><span class="t-label">US Duty Drawback (99%)</span><span class="t-sub">Recovery available only when goods are re-exported</span></span></div>
               </div>
               <div>
@@ -1125,7 +1125,7 @@
 
       let usRowsHtml =
         tableRow('US MFN Import Duty', `${(mfnRate * 100).toFixed(1)}% on CIF`, usd(usDuty)) +
-        tableRow('Section 122 Surcharge', '', usd(s122)) +
+        tableRow('US additional duty', '', usd(s122)) +
         tableRow('Forced-Labour Duty', '', usd(forcedLabor)) +
         tableRow('Merchandise Processing', '0.3464% of CIF', usd(mpf));
       if (shipMode === 'Sea') usRowsHtml += tableRow('Harbor Maintenance Fee', 'Sea shipments only', usd(hmf));

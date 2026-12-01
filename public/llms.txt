@@ -25,6 +25,8 @@
 
 ## Countries and guides
 - [Countries](https://www.theconnectventures.com/countries): markets covered
+- [Selling in the USA](https://www.theconnectventures.com/countries/usa): channels, trade data, fairs and partner search
+- [Selling in the UAE](https://www.theconnectventures.com/countries/uae): channels, trade data, fairs and partner search
 - [FAQ](https://www.theconnectventures.com/faq): finding distributors, fees, vetting and timelines
 
 ## Tools
