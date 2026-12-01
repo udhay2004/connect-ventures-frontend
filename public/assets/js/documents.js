@@ -100,8 +100,7 @@
       }, window.cvGuard(gate))),
     }).then(function (r) {
       if (!r.ok) return r.json().catch(function () { return {}; }).then(function (x) { throw new Error(x.error || ''); });
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'lead_magnet_download', resource_name: DOC });
+      if (window.cvTrack) window.cvTrack('lead_magnet_download', { resource_name: DOC });
       gate.hidden = true; document.getElementById('docReady').hidden = false; $('[data-print]').focus();
     }).catch(function (x) {
       fail(x.message && x.message !== 'Failed to fetch' ? x.message : 'We could not send this. Your entries are still here: please try again, or write to partners@theconnectventures.com.');

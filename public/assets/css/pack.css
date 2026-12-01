@@ -75,3 +75,13 @@ body > .pk-handoff-sec { padding-top:56px; }
 .pk-card > span { font-size:13.5px; color:var(--pk-muted); }
 .listings-grid > .pk-grid { grid-column:1 / -1; }
 .pk-empty { color:#475569; padding:24px 0; }
+.pk-scroll { overflow-x:auto; margin:0 0 14px; }
+.pk-table { border-collapse:collapse; width:100%; min-width:520px; font-size:15px; background:#fff; border:1px solid var(--pk-line); }
+.pk-table th, .pk-table td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--pk-line); vertical-align:top; line-height:1.5; }
+.pk-table thead th { background:var(--pk-soft); font-size:14px; }
+.pk-alt .pk-table thead th { background:#e6eff7; }
+.pk-table .n { text-align:right; font-variant-numeric:tabular-nums; }
+.pk-sec p.pk-src { font-size:14px; }
+.pk-h3 { font-size:20px; font-weight:800; margin:32px 0 12px; }
+.pk-table.pk-fit { min-width:0; }
+.pk-alt + .pk-handoff-sec { padding-top:56px; }

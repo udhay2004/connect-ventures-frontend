@@ -418,6 +418,8 @@
           <!-- Success Overlay -->
           <div class="success-overlay" id="successScreen">
             <div class="success-circle">✓</div>
+            <p id="successCg" hidden style="font-size:14.5px;color:var(--muted);margin-bottom:10px">Your question concerns entity or compliance work, so a Comply Globally specialist will reply.</p>
+            <a id="successNext" class="btn btn-primary btn-sm" style="margin-bottom:16px" href="/tools">See our free tools</a>
             <h3 style="font-size:20px;font-weight:800;color:var(--navy);margin-bottom:10px">Enquiry Received successfully!</h3>
             <p style="font-size:14.5px;color:var(--muted);line-height:1.6;margin-bottom:24px;max-width:320px">
               Thank you, <strong id="successName">client</strong>! A senior expansion advisor has received your request and will contact you within 4 business hours at <span id="successEmail">email</span>.
@@ -705,6 +707,16 @@
           successName.textContent = nameVal;
           successEmail.textContent = emailVal;
 
+          const svc = payload.service;
+          const next = /^Find (distributors|suppliers|a partner)/.test(svc) ? ['/tools/partner-search-brief', 'Complete the Partner Search Brief']
+            : /^Market entry/.test(svc) ? ['/tools/readiness-scorecard', 'Take the Readiness Scorecard']
+            : /^Buy, sell/.test(svc) ? ['/marketplace', 'Browse the marketplace']
+            : /^(Appoint|Warehouse)/.test(svc) ? ['/tools/partner-vetting-checklist', 'See the Partner Vetting Checklist']
+            : ['/tools', 'See our free tools'];
+          const link = document.getElementById('successNext');
+          link.href = next[0]; link.textContent = next[1];
+          document.getElementById('successCg').hidden = !svc.startsWith('Company formation');
+          if (window.cvTrack && svc.startsWith('Company formation')) window.cvTrack('handoff_lead_routed', { service_option: svc });
           successScreen.classList.add('active');
         } catch (err) {
           console.error('Contact form submission error:', err);

@@ -1,12 +1,14 @@
 import React, { useEffect, useState, useRef } from 'react';
-import NetworkHero from './components/NetworkHero';
 import C5CoCreationModal from './components/C5CoCreationModal';
 
 // When the page opened; the backend's spam guard rejects forms sent too quickly
 const PAGE_OPENED_AT = Date.now();
-import ResourcesSection, { ResourcesDrawer } from './components/ResourcesSection';
 import OfficesSection from './components/OfficesSection';
 import { HomeOffer, HomeProof } from './components/HomeSections';
+
+// The globe (three.js) and the resources drawer load after the first paint
+const NetworkHero = React.lazy(() => import('./components/NetworkHero'));
+const ResourcesDrawer = React.lazy(() => import('./components/ResourcesSection').then((m) => ({ default: m.ResourcesDrawer })));
 import { 
   FileText, 
   Percent, 
@@ -348,7 +350,7 @@ export default function App() {
         <div className="nav-inner items-center justify-between w-full">
           <a href="#" className="nav-logo flex items-center">
             <div className="nav-logo-mark flex items-center justify-center">
-              <img src="/assets/logo-mark.png" alt="Connect Ventures Logo" className="nav-logo-svg" />
+              <img src="/assets/logo-mark.webp" alt="Connect Ventures Logo" className="nav-logo-svg" />
             </div>
             <div className="nav-brand">
               <div className="nav-brand-name">CONNECT VENTURES INC USA</div>
@@ -479,7 +481,7 @@ export default function App() {
 
           {/* 🦾 RIGHT COLUMN: REFINED PREMIUM Expansion Network Graphic */}
           <div className="hero-right w-full h-full in" id="hero-right">
-            <NetworkHero />
+            <React.Suspense fallback={null}><NetworkHero /></React.Suspense>
           </div>
 
         </div>
@@ -1178,7 +1180,7 @@ export default function App() {
       <C5CoCreationModal isOpen={c5ModalOpen} onClose={() => setC5ModalOpen(false)} />
 
       {/* Resources & Compliance Drawer */}
-      <ResourcesDrawer isOpen={isResourcesOpen} onClose={() => setIsResourcesOpen(false)} />
+      {isResourcesOpen && <React.Suspense fallback={null}><ResourcesDrawer isOpen onClose={() => setIsResourcesOpen(false)} /></React.Suspense>}
 
     </div>
   );

@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { fetchItems, itemCards, itemMain, itemMeta, type Item } from './listings';
+import { COUNTRIES, countryMain, type Country } from './countries';
 import { checklistMain, TERM_NOTE, termSheetMain } from './documents';
 import { briefMain, scorecardMain, toolsMain } from './tools';
 
@@ -47,17 +48,18 @@ const metaFor = (p: string): Meta | undefined => {
 const PUBLIC = ['/', '/services', '/find-partners', '/market-presence', '/go-to-market', '/deals-capital',
   '/find-partners/distributors', '/find-partners/india', '/market-presence/local-representative',
   '/market-presence/warehouse-3pl-sourcing', '/go-to-market/market-entry-strategy', '/marketplace', '/projects',
-  '/countries', '/5c-model', '/coaching', '/consulting', '/connecting', '/collaboration', '/co-creation',
+  '/countries', ...COUNTRIES.map((c) => c.path), '/5c-model', '/coaching', '/consulting', '/connecting', '/collaboration', '/co-creation',
   '/tools', '/tools/partner-search-brief', '/tools/readiness-scorecard', '/tools/partner-vetting-checklist', '/tools/distributor-term-sheet', '/faq', '/about', '/dr-anil-gupta', '/contact', '/partners', '/resources'];
 const PARENT: Record<string, string> = {
   '/coaching': '/5c-model', '/consulting': '/5c-model', '/connecting': '/5c-model', '/collaboration': '/5c-model',
   '/co-creation': '/5c-model', '/marketplace': '/deals-capital', '/projects': '/deals-capital', '/dr-anil-gupta': '/about',
 };
+const countryAt = (p: string) => COUNTRIES.find((c) => c.path === p);
 const SHORT: Record<string, string> = {
   '/find-partners': 'Find Partners', '/market-presence': 'Market Presence', '/go-to-market': 'Go-to-Market',
   '/deals-capital': 'Deals and Capital', '/services': 'Services', '/countries': 'Countries', '/5c-model': 'The 5C Framework', '/tools': 'Tools',
 };
-const nameOf = (p: string) => SHORT[p] ?? metaFor(p)?.name ?? p;
+const nameOf = (p: string) => countryAt(p)?.name ?? SHORT[p] ?? metaFor(p)?.name ?? p;
 function trail(p: string): string[] {
   const out: string[] = [];
   let c: string | undefined = p;
@@ -119,7 +121,7 @@ function graph(p: string) {
     '@type': 'Service', '@id': `${HOST}${p}#service`, name: svc.h1, serviceType: nameOf(p), provider: { '@id': ORG },
     areaServed: 'Worldwide', description: svc.Summary, url: HOST + p,
   });
-  const qa: { q: string; a: string }[] = p === '/faq' ? faqItems : svc ? svc.FAQs.map(([q, a]) => ({ q, a })) : [];
+  const qa: { q: string; a: string }[] = p === '/faq' ? faqItems : countryAt(p) ? countryAt(p)!.faqs.map(([q, a]) => ({ q, a })) : svc ? svc.FAQs.map(([q, a]) => ({ q, a })) : [];
   if (qa.length) g.push({ '@type': 'FAQPage', mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) });
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c');
 }
@@ -134,7 +136,8 @@ const HANDOFF: Record<string, [string, string]> = {
 };
 const GENERIC = 'Entity formation, tax, secretarial and regulatory work is handled by our sister firm, Comply Globally.';
 function handoffPanel(p: string, copy = GENERIC): string {
-  const [to, label] = HANDOFF[p] ?? ['/company-formation-management/', 'Company formation and compliance by Comply Globally'];
+  const ct = countryAt(p);
+  const [to, label] = ct ? [ct.cg, ct.cgLabel] : HANDOFF[p] ?? ['/company-formation-management/', 'Company formation and compliance by Comply Globally'];
   return `<section class="pk pk-handoff-sec"><div class="pk-wrap"><div class="pk-handoff">
 <div><span class="pk-k">Legal and compliance side</span><p>${esc(copy)}</p></div>
 <a href="${esc(handoffUrl(to, p))}" target="_blank" rel="noopener" data-handoff>${esc(label)} ↗</a></div></div></section>`;
@@ -145,6 +148,8 @@ function waText(p: string) {
   if (p === '/find-partners/distributors') return 'Hello, I would like to find distributors in [country] for [product]. Please let me know how to begin.';
   if (p === '/market-presence/warehouse-3pl-sourcing') return 'Hello, I am looking for a warehouse or 3PL partner in [country] for [product]. Monthly volume is about [quantity].';
   if (p === '/find-partners/india') return 'Hello, we are a [country] company looking for a [manufacturer / distributor / JV partner] in India for [product].';
+  const ct = countryAt(p);
+  if (ct) return `Hello, I would like to find distributors in ${ct.inName} for [product]. Please let me know how to begin.`;
   return 'Hello, I would like to discuss expanding my business abroad. My product is [product] and my target market is [country].';
 }
 // WhatsApp leaves the square brackets in for the visitor to fill in
@@ -153,6 +158,8 @@ const waLink = (p: string) => `${WA}?text=${encodeURIComponent(waText(p))}`;
 const BRIEF = '/tools/partner-search-brief', SCORE = '/tools/readiness-scorecard';
 function ctaUrl(cta: string) {
   if (/readiness/i.test(cta)) return SCORE;
+  const country = COUNTRIES.find((c) => cta.endsWith(` in ${c.inName}`));
+  if (country) return `${BRIEF}?market=${country.name}`;
   if (/distributor search/i.test(cta)) return `${BRIEF}?type=Distributor`;
   if (/search in India/i.test(cta)) return `${BRIEF}?market=India`;
   if (/partner search/i.test(cta)) return BRIEF;
@@ -223,6 +230,7 @@ const servicesPage = () => shell(`${hero('/services', (pack.meta['/services'] as
 ${SILOS.map(([p, id, t, d], i) => `<section class="pk-sec${i % 2 ? ' pk-alt' : ''}" id="${id}"><div class="pk-wrap"><h2><a href="${p}">${esc(t)}</a></h2><p class="pk-sub">${esc(d)}</p><ul class="pk-links">${children(p).map((c) => `<li><a href="${c.live ? c.path : `${p}#${anchor(c)}`}">${esc(c.h1)}</a></li>`).join('')}</ul></div></section>`).join('')}
 ${handoffPanel('/services', 'Need an entity, tax or compliance support? Comply Globally, our sister firm, handles company formation, tax, secretarial and regulatory compliance in 50+ countries.')}${finalCta}`);
 
+const countryPage = (c: Country) => shell(`${hero(c.path, c.h1, c.summary, `Start a partner search in ${c.inName}`)}${countryMain(c)}${handoffPanel(c.path, c.handoff)}${finalCta}`);
 const listingPage = (i: Item) => shell(itemMain(i, esc, crumbs(i.path)) + (i.kind === 'marketplace' ? handoffPanel(i.path) : '') + finalCta)
   .replace('<script src="/assets/js/include-partials.js" defer></script>', '<script src="/assets/js/include-partials.js" defer></script><script src="/assets/js/listing.js" defer></script>');
 
@@ -236,6 +244,7 @@ export async function generatePages(): Promise<string[]> {
     'tools/partner-vetting-checklist.html': shell(checklistMain(crumbs('/tools/partner-vetting-checklist')) + handoffPanel('/tools/partner-vetting-checklist') + finalCta, 'documents'),
     'tools/distributor-term-sheet.html': shell(termSheetMain(crumbs('/tools/distributor-term-sheet')) + handoffPanel('/tools/distributor-term-sheet', TERM_NOTE) + finalCta, 'documents'),
   };
+  for (const c of COUNTRIES) out[`${c.path.slice(1)}.html`] = countryPage(c);
   for (const p of Object.keys(pack.hubs)) out[`${p.slice(1)}.html`] = hubPage(p);
   for (const s of pack.services) if (!s.path.endsWith('/marketplace')) out[`${s.path.slice(1)}.html`] = servicePage(service(s.path)!);
   // listings withdrawn since the last local build must not linger
@@ -282,11 +291,18 @@ export function seoPlugin(): Plugin {
           .replace(/\s*<link\s+rel="canonical"[^>]*>/g, '')
           .replace('<html lang="en"', '<html lang="en-IN"');
         const url = HOST + p, t = esc(m.title), d = esc(m.description);
+        const ogFile = `assets/og/${slug(p)}.jpg`;
+        const og = `${HOST}/${fs.existsSync(path.join(root, 'public', ogFile)) ? ogFile : 'assets/og-cover.jpg'}`;
+        const ga = process.env.GA_MEASUREMENT_ID || '';
+        const gaTag = /^G-[A-Z0-9]+$/.test(ga) ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga}',{linker:{domains:['theconnectventures.com','complyglobally.com']}});</script>` : '';
+        const verify = process.env.GOOGLE_SITE_VERIFICATION || '';
+        const verifyTag = /^[\w-]+$/.test(verify) ? `<meta name="google-site-verification" content="${verify}">` : '';
         const head = `<title>${t}</title>
 <meta name="description" content="${d}"><meta name="robots" content="index, follow"><link rel="canonical" href="${url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Connect Ventures"><meta property="og:title" content="${t}"><meta property="og:description" content="${d}"><meta property="og:url" content="${url}"><meta property="og:image" content="${HOST}/assets/og-cover.jpg">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${t}"><meta name="twitter:description" content="${d}"><meta name="twitter:image" content="${HOST}/assets/og-cover.jpg">
-<script type="application/ld+json">${graph(p)}</script>${html.includes('pack.css') ? '' : '\n<link rel="stylesheet" href="/assets/css/pack.css">'}`;
+<meta property="og:type" content="website"><meta property="og:site_name" content="Connect Ventures"><meta property="og:title" content="${t}"><meta property="og:description" content="${d}"><meta property="og:url" content="${url}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${t}"><meta name="twitter:description" content="${d}"><meta name="twitter:image" content="${og}">
+<script type="application/ld+json">${graph(p)}</script>
+${verifyTag}${gaTag}<script src="/assets/js/analytics.js" defer></script>${html.includes('pack.css') ? '' : '\n<link rel="stylesheet" href="/assets/css/pack.css">'}`;
         html = html.replace(/<title>[\s\S]*?<\/title>/, () => head)
           .replace('<div id="site-header"></div>', () => `<div id="site-header">${partial('header.html')}</div>`)
           .replace('<div id="site-footer"></div>', () => `<div id="site-footer">${partial('footer.html')}</div>`)
