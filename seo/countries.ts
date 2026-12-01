@@ -89,6 +89,39 @@ export const COUNTRIES: Country[] = [
     handoff: 'Need a UAE entity first? Our sister firm Comply Globally sets up free-zone companies from ₹75,000 (RAKEZ) and advises on free-zone versus mainland structures.',
     cg: '/start-a-business-in-uae-from-india/', cgLabel: 'UAE company formation by Comply Globally',
   },
+  {
+    path: '/countries/uk', name: 'UK', inName: 'the UK', h1: 'Selling in the UK: finding distributors, importers and partners',
+    summary: 'The United Kingdom buys through importers, distributors, wholesalers and large retail groups, with online marketplaces important for consumer goods. A trade agreement with India took effect in July 2026, which improves the position of many Indian products. We find and vet the importers, distributors and warehouses for your route.',
+    snapshot: {
+      text: 'India exported goods worth US$ 13.44 billion to the UK in FY 2025-26. The five largest categories were:',
+      rows: [['Engineering goods', '4.74'], ['Readymade garments, all textiles', '1.50'], ['Electronic goods', '1.00'], ['Drugs and pharmaceuticals', '0.90'], ['Gems and jewellery', '0.70']],
+      source: ['India Brand Equity Foundation, India–UK trade', 'https://www.ibef.org/indian-exports/india-uk-trade'],
+    },
+    tariff: 'The UK–India trade agreement entered into force on 15/07/2026. Goods must meet its rules of origin to claim the lower duty, so check your commodity code and origin before quoting.',
+    tariffLink: ['UK–India Trade Deal, GOV.UK', 'https://www.gov.uk/government/collections/uk-india-trade-deal'],
+    buyers: [['Importers and distributors', 'hold stock and supply shops, caterers and industry'], ['Specialist wholesalers', 'for example ethnic food, textiles, jewellery and giftware'], ['Retail groups', 'buy directly for larger volumes, often to their own specification'], ['Online marketplaces', 'need a UK importing arrangement and returns handling'], ['Manufacturers', 'buy components and castings to drawing'], ['Public bodies', 'through published tenders']],
+    compare: ROUTES('Own UK company'),
+    find: 'We start from your brief and search by region, category and channel. We screen for registration at Companies House, years in business, brands carried, financial standing and references, then introduce a shortlist. First introductions usually follow within six to twelve weeks.',
+    hubs: 'Sea freight commonly enters through Felixstowe, Southampton and London Gateway. Many third-party warehouses are in the Midlands, within reach of most of the country.',
+    fairs: [
+      ['Source Fashion', '19–21/01/2027', 'London', 'Fashion sourcing', 'https://www.source-fashion.com/'],
+      ['Spring Fair', '07–10/02/2027', 'Birmingham', 'Home, gift and fashion', 'https://www.springfair.com/'],
+      ['IFE', '05–07/04/2027', 'London', 'Food and drink', 'https://www.ife.co.uk/'],
+      ['Speciality & Fine Food Fair', '05–07/04/2027', 'London', 'Speciality food', 'https://www.specialityandfinefoodfairs.co.uk/'],
+      ['Autumn Fair', '05–08/09/2027', 'Birmingham', 'Home and gift', 'https://www.autumnfair.com/'],
+    ],
+    notes: ['Labels are in English, with product-specific rules.', 'Northern Ireland follows some different goods rules from Great Britain; check both if you will sell there.', 'Prices are expected in pounds. Retailers often ask for audits and certificates before a first order.'],
+    noteLinks: [['Food labelling, GOV.UK', 'https://www.gov.uk/guidance/food-labelling-giving-food-information-to-consumers'], ['Product safety, GOV.UK', 'https://www.gov.uk/guidance/product-safety-for-businesses-a-to-z-of-industry-guidance'], ['UK Trade Tariff', 'https://www.gov.uk/trade-tariff']],
+    faqs: [
+      ['How do I find a distributor for my product in the UK?', 'Start with a written brief covering your product, margin structure, target channel and minimum order terms. A search then screens 50 to 200 candidate distributors down to 10 to 30 prospects, and a shortlist is introduced to you. First introductions usually take six to twelve weeks, depending on the category.'],
+      ['Distributor, agent or own company: which suits a first entry into the UK?', 'A distributor buys and resells your goods, so it carries stock and credit risk but earns a larger margin. An agent only secures orders for a commission. Your own company gives full control but needs capital and people. Most Indian exporters begin with a distributor or agent.'],
+      ['How do I find a 3PL warehouse in the UK for Amazon FBA stock?', 'We match warehouses to your volumes, product type, handling needs and marketplace requirements, covering bonded, 3PL and fulfilment facilities. You receive a comparison on cost, location and service levels. Importer of Record and customs documentation are handled by Comply Globally.'],
+      ['How do I localise packaging and pricing for the UK?', 'Check three things first: mandatory label content, the price points of comparable local products, and the margin expected by the distributor and retailer. Work backwards from the shelf price to your ex-works price to test viability before redesigning anything.'],
+      ['Can I appoint a local representative without opening a company?', 'Yes, for commercial purposes. A marketing representative or country manager can attend meetings, follow up leads and represent your brand without a local entity. Whether a statutory role is also required depends on local law, and our sister firm Comply Globally advises on that.'],
+    ],
+    handoff: 'Need a UK company before you start selling? Comply Globally incorporates UK limited companies from ₹25,000 and manages Companies House and HMRC compliance.',
+    cg: '/expand-your-business-in-the-uk/', cgLabel: 'UK company formation by Comply Globally',
+  },
 ];
 
 const a = ([label, url]: Link) => `<a class="pk-go" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;

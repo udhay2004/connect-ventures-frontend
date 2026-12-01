@@ -75,7 +75,7 @@ export function HomeProof() {
           <div className="pk-stats">
             {STATS.map(([n, l]) => <div key={n}><b>{n}</b><span>{l}</span></div>)}
           </div>
-          <p>Market guides: <a className="pk-go" href="/countries/usa">USA</a> · <a className="pk-go" href="/countries/uae">UAE</a> · <a className="pk-go" href="/countries">All countries</a>. Free tools: <a className="pk-go" href="/tools/readiness-scorecard">Readiness Scorecard</a> · <a className="pk-go" href="/tools/partner-vetting-checklist">Vetting Checklist</a></p>
+          <p>Market guides: <a className="pk-go" href="/countries/usa">USA</a> · <a className="pk-go" href="/countries/uk">UK</a> · <a className="pk-go" href="/countries/uae">UAE</a> · <a className="pk-go" href="/countries">All countries</a>. Free tools: <a className="pk-go" href="/tools/readiness-scorecard">Readiness Scorecard</a> · <a className="pk-go" href="/tools/partner-vetting-checklist">Vetting Checklist</a></p>
           <p>Recognition: Most Promising Service Provider of the Year 2025, BC Business Connect.</p>
         </div>
       </section>
