@@ -31,6 +31,7 @@
 - [FAQ](https://www.theconnectventures.com/faq): finding distributors, fees, vetting and timelines
 
 ## Tools
+- [Export Market Selector](https://www.theconnectventures.com/tools/export-market-selector): rank seven markets for a product category on India's export figures and trade agreements
 - [Partner Search Brief](https://www.theconnectventures.com/tools/partner-search-brief): tell us who you need to meet
 - [Readiness Scorecard](https://www.theconnectventures.com/tools/readiness-scorecard): 15 questions on the 5Cs
 - [Partner Vetting Checklist](https://www.theconnectventures.com/tools/partner-vetting-checklist): 40 checks before signing with a foreign partner

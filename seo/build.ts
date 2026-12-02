@@ -10,6 +10,7 @@ import { fetchItems, itemCards, itemMain, itemMeta, type Item } from './listings
 import { COUNTRIES, countryMain, type Country } from './countries';
 import { checklistMain, TERM_NOTE, termSheetMain } from './documents';
 import { briefMain, scorecardMain, toolsMain } from './tools';
+import { selectorMain } from './selector';
 
 const root = path.resolve(import.meta.dirname, '..');
 const pack = JSON.parse(fs.readFileSync(path.join(root, 'seo/pack.json'), 'utf8'));
@@ -36,6 +37,7 @@ const extraMeta: Record<string, Meta> = {
   '/tools/readiness-scorecard': { name: 'Readiness Scorecard', title: 'Global Expansion Readiness Scorecard | CV', description: 'Fifteen questions on the 5Cs. See in five minutes how ready your business is to sell abroad, with a recommended next step.' },
   '/tools/partner-vetting-checklist': { name: 'Partner Vetting Checklist', title: 'Partner Vetting Checklist: 40 Checks | Connect Ventures', description: 'Forty checks on identity, finances, capability, compliance and commercial fit before you sign with a foreign distributor or partner.' },
   '/tools/distributor-term-sheet': { name: 'Distributor Term Sheet', title: 'Distributor Agreement Term Sheet | Connect Ventures', description: 'The 15 commercial points to settle with an overseas distributor before drafting the agreement. Fill it in and save it as a PDF.' },
+  '/tools/export-market-selector': { name: 'Export Market Selector', title: 'Export Market Selector for Indian Exporters | CV', description: "Rank seven export markets for your product on India's published export figures, trade agreements, language and shipping distance." },
   '/resources': { name: 'Resources', title: 'Trade Guides & Calculators | Connect Ventures', description: 'Country trade guides and export calculators for Indian businesses planning to sell abroad.' },
 };
 let items: Item[] = [];
@@ -49,7 +51,7 @@ const PUBLIC = ['/', '/services', '/find-partners', '/market-presence', '/go-to-
   '/find-partners/distributors', '/find-partners/india', '/market-presence/local-representative',
   '/market-presence/warehouse-3pl-sourcing', '/go-to-market/market-entry-strategy', '/marketplace', '/projects',
   '/countries', ...COUNTRIES.map((c) => c.path), '/5c-model', '/coaching', '/consulting', '/connecting', '/collaboration', '/co-creation',
-  '/tools', '/tools/partner-search-brief', '/tools/readiness-scorecard', '/tools/partner-vetting-checklist', '/tools/distributor-term-sheet', '/faq', '/about', '/dr-anil-gupta', '/contact', '/partners', '/resources'];
+  '/tools', '/tools/partner-search-brief', '/tools/readiness-scorecard', '/tools/partner-vetting-checklist', '/tools/distributor-term-sheet', '/tools/export-market-selector', '/faq', '/about', '/dr-anil-gupta', '/contact', '/partners', '/resources'];
 const PARENT: Record<string, string> = {
   '/coaching': '/5c-model', '/consulting': '/5c-model', '/connecting': '/5c-model', '/collaboration': '/5c-model',
   '/co-creation': '/5c-model', '/marketplace': '/deals-capital', '/projects': '/deals-capital', '/dr-anil-gupta': '/about',
@@ -205,7 +207,7 @@ function servicePage(s: Svc) {
 <section class="pk-sec"><div class="pk-wrap pk-two"><div><h2>What you get</h2>${list(sentences(s['What you get']))}</div><div><h2>What we need from you</h2>${list(sentences(s['What we need from you']))}</div></div></section>
 <section class="pk-sec pk-alt"><div class="pk-wrap"><h2>How it works</h2><ol class="pk-steps">${steps(s['How it works']).map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
 <dl class="pk-facts"><div><dt>Typical timeline</dt><dd>${esc(s['Typical timeline'])}</dd></div><div><dt>How it is paid</dt><dd>${esc(s['How it is paid'])}</dd></div></dl></div></section>
-<section class="pk-sec"><div class="pk-wrap"><h2>Questions founders ask</h2>${s.FAQs.map(([q, a]) => `<div class="pk-qa"><h3>${esc(q)}</h3><p>${esc(a).replace('Distributor Agreement Term Sheet', '<a class="pk-go" href="/tools/distributor-term-sheet">Distributor Agreement Term Sheet</a>')}</p></div>`).join('')}
+<section class="pk-sec"><div class="pk-wrap"><h2>Questions founders ask</h2>${s.FAQs.map(([q, a]) => `<div class="pk-qa"><h3>${esc(q)}</h3><p>${esc(a).replace('Distributor Agreement Term Sheet', '<a class="pk-go" href="/tools/distributor-term-sheet">Distributor Agreement Term Sheet</a>').replace('the Export Market Selector', 'the <a class="pk-go" href="/tools/export-market-selector">Export Market Selector</a>')}</p></div>`).join('')}
 <p class="pk-rel">Related: <a href="${hub}">${esc(nameOf(hub))}</a>${related.map((r) => ` · <a href="${r.path}">${esc(r.h1)}</a>`).join('')} · <a href="/countries">Countries we cover</a></p></div></section>
 ${handoffPanel(s.path, s['Hand-off panel'])}${finalCta}`);
 }
@@ -241,6 +243,7 @@ export async function generatePages(): Promise<string[]> {
     'tools.html': shell(toolsMain(crumbs('/tools'), (pack.meta['/tools'] as { h1: string }).h1) + finalCta, 'tools'),
     'tools/partner-search-brief.html': shell(briefMain(crumbs(BRIEF)), 'tools'),
     'tools/readiness-scorecard.html': shell(scorecardMain(crumbs(SCORE)), 'tools'),
+    'tools/export-market-selector.html': shell(selectorMain(crumbs('/tools/export-market-selector')) + finalCta, 'tools'),
     'tools/partner-vetting-checklist.html': shell(checklistMain(crumbs('/tools/partner-vetting-checklist')) + handoffPanel('/tools/partner-vetting-checklist') + finalCta, 'documents'),
     'tools/distributor-term-sheet.html': shell(termSheetMain(crumbs('/tools/distributor-term-sheet')) + handoffPanel('/tools/distributor-term-sheet', TERM_NOTE) + finalCta, 'documents'),
   };

@@ -200,4 +200,52 @@
     });
     $('[data-again]', out).addEventListener('click', function () { out.hidden = true; score.hidden = false; score.scrollIntoView({ block: 'start' }); });
   }
+
+  // ---------- Export Market Selector ----------
+  var sel = $('#selForm');
+  if (sel) {
+    var D = JSON.parse($('#selData').textContent), selOut = $('#selOut');
+    var SHIPS = ['short', 'medium', 'long'];
+    sel.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var c = sel.elements.cat.value, se = $('#selError');
+      if (!c) { showError(se, 'Please choose your product category.'); sel.elements.cat.focus(); return; }
+      showError(se, '');
+      var pri = $$('[name=pri]:checked', sel).map(function (i) { return i.value; });
+      var has = function (k) { return pri.indexOf(k) > -1; };
+      var maxCat = Math.max.apply(null, D.markets.map(function (m) { return m.top[c] || 0; }));
+      var maxTot = Math.max.apply(null, D.markets.map(function (m) { return m.total; }));
+      var ranked = D.markets.map(function (m) {
+        var s = 0, why = [], v = m.top[c] || 0;
+        if (maxCat) s += 40 * v / maxCat;
+        if (v) why.push(D.cat[c] + ' is one of India’s five largest exports here: US$ ' + v.toFixed(2) + ' billion in FY 2025-26.');
+        else if (maxCat) why.push(D.cat[c] + ' is not among India’s five largest exports here, so demand needs checking.');
+        if (has('size')) s += 15 * Math.sqrt(m.total / maxTot);
+        why.push('India exported US$ ' + m.total.toFixed(2) + ' billion of goods here in FY 2025-26.');
+        if (has('deal') && m.deal) s += 15;
+        why.push(m.dealText);
+        if (has('english') && m.english) s += 15;
+        if (has('ship')) s += [15, 8, 0][m.ship];
+        why.push((m.english ? 'English is the business language' : 'Business is mainly in German') + '; shipping from India is ' + SHIPS[m.ship] + '.');
+        return { m: m, s: s, why: why };
+      }).sort(function (a, b) { return b.s - a.s; });
+      var top = ranked[0].s || 1;
+      $('[data-note]', selOut).textContent = maxCat ? 'Ranked for ' + D.cat[c].toLowerCase() + (pri.length ? ', with your priorities.' : '. Tick priorities to refine the ranking.')
+        : 'Published figures do not separate your category for these markets, so the ranking uses your priorities only.' + (pri.length ? '' : ' Tick at least one priority to rank them.');
+      var list = $('.sel-list', selOut); list.innerHTML = '';
+      ranked.forEach(function (r) {
+        var li = document.createElement('li'), h = document.createElement('h3'), bar = document.createElement('div'), ul = document.createElement('ul');
+        h.textContent = r.m.name;
+        bar.className = 'sel-bar'; bar.innerHTML = '<i></i>'; bar.firstChild.style.width = Math.round(r.s / top * 100) + '%';
+        r.why.forEach(function (w) { var x = document.createElement('li'); x.textContent = w; ul.appendChild(x); });
+        var a = document.createElement('a'); a.className = 'pk-go';
+        a.href = r.m.page || '/tools/partner-search-brief?market=' + encodeURIComponent(r.m.name);
+        a.textContent = r.m.page ? 'Read the ' + r.m.name + ' guide →' : 'Start a partner search in ' + r.m.name + ' →';
+        li.append(h, bar, ul, a); list.appendChild(li);
+      });
+      $('[data-brief]', selOut).href = '/tools/partner-search-brief?market=' + encodeURIComponent(ranked[0].m.name);
+      track('tool_export_market_selector', { category: D.cat[c], top_market: ranked[0].m.name });
+      reveal(selOut);
+    });
+  }
 })();

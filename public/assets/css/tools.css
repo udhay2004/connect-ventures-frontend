@@ -89,3 +89,18 @@
   .tl-pre { white-space:pre-wrap; overflow-wrap:anywhere; }
   .tl-blank { color:#555; border-bottom:1px solid #999; padding-bottom:18pt; }
 }
+
+/* Export Market Selector */
+#selForm .tl-f, #selForm .tl-checks { margin-bottom:22px; }
+#selOut { scroll-margin-top:96px; margin-top:36px; }
+.sel-list { list-style:none; padding:0; margin:0 0 20px; counter-reset:sel; }
+.sel-list > li { counter-increment:sel; border:1px solid var(--pk-line); border-radius:14px; padding:18px 20px; margin-bottom:14px; }
+.sel-list h3 { margin:0 0 10px; font-size:19px; font-weight:800; }
+.sel-list h3::before { content:counter(sel) ". "; color:var(--pk-teal); }
+.sel-list ul { margin:12px 0; padding-left:20px; font-size:15px; line-height:1.55; }
+.sel-bar { height:8px; border-radius:8px; background:var(--pk-line); overflow:hidden; }
+.sel-bar i { display:block; height:100%; background:var(--pk-teal); }
+.sel-table { overflow-x:auto; margin:18px 0; }
+.sel-table table { border-collapse:collapse; width:100%; min-width:760px; font-size:14.5px; }
+.sel-table th, .sel-table td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--pk-line); }
+.sel-table thead th { font-weight:800; }
