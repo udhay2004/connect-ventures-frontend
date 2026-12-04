@@ -1,5 +1,26 @@
 import { GapIllustration } from './GapIllustration';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+
+// Adds .pk-in to the element when it scrolls into view (once); CSS in pack.css does the rest.
+// Without JavaScript or with reduced motion the content simply shows.
+function useReveal<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.classList.add('pk-anim');
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('pk-in'); io.disconnect(); } }, { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return ref;
+}
+const ICONS: Record<string, React.ReactNode> = {
+  '/find-partners': <><circle cx="9" cy="8" r="3.2" /><circle cx="17" cy="9.5" r="2.6" /><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14.5 14.6c.8-.4 1.6-.6 2.5-.6 2.2 0 3.9 1.5 4.4 4" /></>,
+  '/market-presence': <><path d="M4 10h16l-1.5-4.5h-13z" /><path d="M5 10v9h14v-9M10 19v-5h4v5" /><path d="M4 10c0 1.4 1.1 2.4 2.7 2.4S9.3 11.4 9.3 10c0 1.4 1.2 2.4 2.7 2.4s2.7-1 2.7-2.4c0 1.4 1.1 2.4 2.6 2.4S20 11.4 20 10" /></>,
+  '/go-to-market': <><circle cx="12" cy="12" r="8.5" /><path className="pk-needle" d="M14.8 9.2 13 13l-3.8 1.8L11 11z" /></>,
+  '/deals-capital': <><path d="M4 19h16" /><path className="pk-bar1" d="M7 19v-5" /><path className="pk-bar2" d="M12 19v-9" /><path className="pk-bar3" d="M17 19V6" /><path d="m6 9 4.5-3.5 3 2L18 3.5" /></>,
+};
 
 // Home page sections from the approved Content Pack (Part 3). Keep the static
 // fallback in index.html in step with this copy.
@@ -22,6 +43,7 @@ const STATS = [
 ];
 
 export function HomeOffer() {
+  const cards = useReveal<HTMLDivElement>(), steps = useReveal<HTMLOListElement>();
   return (
     <div className="pk">
       <section className="pk-sec">
@@ -37,9 +59,10 @@ export function HomeOffer() {
       <section className="pk-sec pk-alt" id="services">
         <div className="pk-wrap">
           <h2>Four ways we help you win abroad</h2>
-          <div className="pk-grid pk-4">
-            {SILOS.map(([t, d, to]) => (
-              <article className="pk-card" key={to}>
+          <div className="pk-grid pk-4 pk-reveal" ref={cards}>
+            {SILOS.map(([t, d, to], i) => (
+              <article className="pk-card pk-lift" key={to} style={{ ['--i' as string]: i }}>
+                <span className="pk-ico" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[to]}</svg></span>
                 <h3><a href={to}>{t}</a></h3>
                 <p>{d}</p>
                 <a className="pk-go" href={to}>Explore →</a>
@@ -51,8 +74,8 @@ export function HomeOffer() {
       <section className="pk-sec">
         <div className="pk-wrap">
           <h2>How a partner search works</h2>
-          <ol className="pk-steps">
-            {STEPS.map(([t, d]) => <li key={t}><b>{t}</b>{d}</li>)}
+          <ol className="pk-steps pk-reveal" ref={steps}>
+            {STEPS.map(([t, d], i) => <li key={t} style={{ ['--i' as string]: i }}><b>{t}</b>{d}</li>)}
           </ol>
           <h2>You pay mainly for results</h2>
           <p>Our partner-search engagements run on a written mandate: a small sign-up fee when the search begins, and the larger part of our fee only when you sign a partner we introduced. The amounts depend on the country, product and partner type, and are agreed in writing before work starts.</p>

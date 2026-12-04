@@ -289,7 +289,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-white font-sans text-ink selection:bg-teal selection:text-white">
+    <div className="relative min-h-screen bg-white font-sans text-ink selection:bg-[#b8f0e6] selection:text-[#0b1528]">
       
       {/* 💻 TOP PAGE PROGRESS BAR */}
       <div 
