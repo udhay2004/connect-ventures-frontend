@@ -1,3 +1,4 @@
+import { GapIllustration } from './GapIllustration';
 import React from 'react';
 
 // Home page sections from the approved Content Pack (Part 3). Keep the static
@@ -24,10 +25,13 @@ export function HomeOffer() {
   return (
     <div className="pk">
       <section className="pk-sec">
-        <div className="pk-wrap">
-          <h2>The company is registered. Now what?</h2>
+        <div className="pk-wrap pk-gap">
+          <div>
+            <h2>The company is registered. Now what?</h2>
           <p>Incorporation gives you the right to trade abroad. It does not give you a buyer, a distributor, a warehouse or a first order. Many Indian businesses stall at exactly this point: the entity exists, the website is live, and nobody in the market knows you yet.</p>
           <p>That is the gap Connect Ventures fills. We do the work of finding, checking and meeting the right people, so that your first conversations in a new market are with partners who are ready to deal.</p>
+          </div>
+          <GapIllustration />
         </div>
       </section>
       <section className="pk-sec pk-alt" id="services">
