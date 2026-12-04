@@ -89,23 +89,25 @@ body > .pk-handoff-sec { padding-top:56px; }
 /* Home: "registered, now what?" illustration (src/components/GapIllustration.tsx) */
 .pk-gap { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:center; }
 .gap-art { width:100%; height:auto; max-width:620px; justify-self:end; overflow:hidden; }
-.gap-art text { font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
-.gap-k { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; fill:#94a3b8; }
-.gap-h { font-size:16px; font-weight:800; fill:#0b1528; }
-.gap-c { font-size:14px; font-weight:700; fill:#0b1528; }
-.gap-w { fill:#fff; } .gap-k.gap-w { fill:#d5fbf3; } .gap-big { font-size:21px; }
-.gap-comet { stroke-dasharray:70 930; animation:gap-run 5s cubic-bezier(.45,.05,.35,1) infinite; }
-.gap-ping { transform-box:fill-box; transform-origin:center; animation:gap-ping 5s ease-out infinite; }
-.gap-chip { animation:gap-lift 5s ease-in-out infinite; }
-.d1 { animation-delay:.9s; } .d2 { animation-delay:2s; } .d3 { animation-delay:3s; }
-.gap-float { animation:gap-float 7s ease-in-out infinite; } .gap-late { animation-delay:-3.5s; }
+.gap-t { font-family:'Plus Jakarta Sans',system-ui,sans-serif; font-size:12.5px; font-weight:700; fill:#0b1528; }
+.gap-tw { fill:#fff; }
+.gap-beam { stroke-dasharray:60 940; animation:gap-run 4.5s cubic-bezier(.45,.05,.35,1) infinite; }
+.a2 { animation-delay:1.5s; } .a3 { animation-delay:3s; }
+.gap-beacon { transform-box:fill-box; transform-origin:center; animation:gap-ping 2.4s ease-out infinite; }
+.gap-lit { animation:gap-blink 6s ease-in-out infinite; } .l1 { animation-delay:-2s; } .l2 { animation-delay:-4s; }
+.gap-glint { animation:gap-blink 7s ease-in-out infinite; }
+.gap-truck { animation:gap-drive 9s linear infinite; }
+.gap-ship { animation:gap-bob 5s ease-in-out infinite; }
+.gap-waves { animation:gap-bob 3s ease-in-out infinite reverse; }
+.gap-cloud { animation:gap-drift 26s ease-in-out infinite alternate; } .gap-late { animation-delay:-9s; }
 .gap-breathe { transform-box:fill-box; transform-origin:center; animation:gap-breathe 9s ease-in-out infinite; }
-.gap-twinkle { transform-box:fill-box; transform-origin:center; animation:gap-twinkle 3.2s ease-in-out infinite; }
+.gap-tag { animation:gap-bob 6s ease-in-out infinite; }
 @keyframes gap-run { from { stroke-dashoffset:1000; } to { stroke-dashoffset:0; } }
-@keyframes gap-ping { 0%,100% { transform:scale(1); opacity:.18; } 12% { transform:scale(1.9); opacity:.35; } 30% { transform:scale(1); opacity:.18; } }
-@keyframes gap-lift { 0%,100% { transform:translateY(0); } 10% { transform:translateY(-4px); } 25% { transform:translateY(0); } }
-@keyframes gap-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-6px); } }
-@keyframes gap-breathe { 0%,100% { transform:scale(1); } 50% { transform:scale(1.08); } }
-@keyframes gap-twinkle { 0%,100% { transform:scale(.6); opacity:.3; } 50% { transform:scale(1); opacity:1; } }
-@media (prefers-reduced-motion: reduce) { .gap-art * { animation:none !important; } .gap-comet { stroke-dasharray:none; opacity:.35; } }
-@media (max-width: 900px) { .pk-gap { grid-template-columns:1fr; gap:8px; } .gap-art { justify-self:center; max-width:480px; } }
+@keyframes gap-ping { 0% { transform:scale(1); opacity:.9; } 100% { transform:scale(4); opacity:0; } }
+@keyframes gap-blink { 0%,100% { opacity:1; } 45% { opacity:.35; } 55% { opacity:1; } }
+@keyframes gap-drive { 0% { transform:translate(0,0); opacity:0; } 6% { opacity:1; } 92% { opacity:1; } 100% { transform:translate(var(--dx),var(--dy)); opacity:0; } }
+@keyframes gap-bob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-3px); } }
+@keyframes gap-drift { from { transform:translateX(-14px); } to { transform:translateX(18px); } }
+@keyframes gap-breathe { 0%,100% { transform:scale(1); } 50% { transform:scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .gap-art * { animation:none !important; } .gap-beam, .gap-beacon { display:none; } }
+@media (max-width: 900px) { .pk-gap { grid-template-columns:1fr; gap:8px; } .gap-art { justify-self:center; max-width:520px; } }
