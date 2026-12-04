@@ -1,5 +1,6 @@
 import { GapIllustration } from './GapIllustration';
-import React, { useEffect, useRef } from 'react';
+import { AwardBadge, TwoWayIllustration } from './ProofArt';
+import React, { useEffect, useRef, useState } from 'react';
 
 // Adds .pk-in to the element when it scrolls into view (once); CSS in pack.css does the rest.
 // Without JavaScript or with reduced motion the content simply shows.
@@ -15,6 +16,32 @@ function useReveal<T extends HTMLElement>() {
   }, []);
   return ref;
 }
+// Counts up from zero the first time it scrolls into view; shows the final figure otherwise.
+function CountUp({ value }: { value: string }) {
+  const target = Number(value.replace(/\D/g, '')), suffix = value.replace(/[\d,]/g, '');
+  const ref = useRef<HTMLElement>(null), [n, setN] = useState(target);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setN(0);
+    let raf = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const tick = (t: number) => { const p = Math.min(1, (t - t0) / 1600); setN(Math.round(target * (1 - Math.pow(1 - p, 3)))); if (p < 1) raf = requestAnimationFrame(tick); };
+      raf = requestAnimationFrame(tick);
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [target]);
+  return <b ref={ref}>{n.toLocaleString('en-IN')}{suffix}</b>;
+}
+const STAT_ICONS = [
+  <><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></>,
+  <><rect x="3.5" y="7.5" width="17" height="12" rx="2" /><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17" /></>,
+  <><path d="M3 9.5 12 5l9 4.5-9 4.5z" /><path d="M7 11.6v4.2c1.4 1.4 3 2.1 5 2.1s3.6-.7 5-2.1v-4.2M21 9.5v5" /></>,
+];
 const ICONS: Record<string, React.ReactNode> = {
   '/find-partners': <><circle cx="9" cy="8" r="3.2" /><circle cx="17" cy="9.5" r="2.6" /><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14.5 14.6c.8-.4 1.6-.6 2.5-.6 2.2 0 3.9 1.5 4.4 4" /></>,
   '/market-presence': <><path d="M4 10h16l-1.5-4.5h-13z" /><path d="M5 10v9h14v-9M10 19v-5h4v5" /><path d="M4 10c0 1.4 1.1 2.4 2.7 2.4S9.3 11.4 9.3 10c0 1.4 1.2 2.4 2.7 2.4s2.7-1 2.7-2.4c0 1.4 1.1 2.4 2.6 2.4S20 11.4 20 10" /></>,
@@ -87,23 +114,42 @@ export function HomeOffer() {
 }
 
 export function HomeProof() {
+  const stats = useReveal<HTMLDivElement>(), more = useReveal<HTMLDivElement>();
   return (
     <div className="pk">
       <section className="pk-sec pk-alt">
-        <div className="pk-wrap">
-          <h2>Foreign business looking for a partner in India?</h2>
-          <p>We work in both directions. Through entryIndia.com, we match foreign companies with Indian manufacturers, distributors and joint-venture partners, and Indian businesses with partners abroad.</p>
-          <a className="pk-go" href="/find-partners/india">Find partners in India →</a>
+        <div className="pk-wrap pk-gap pk-gap-r">
+          <TwoWayIllustration />
+          <div>
+            <h2>Foreign business looking for a partner in India?</h2>
+            <p>We work in both directions. Through entryIndia.com, we match foreign companies with Indian manufacturers, distributors and joint-venture partners, and Indian businesses with partners abroad.</p>
+            <a className="pk-go" href="/find-partners/india">Find partners in India →</a>
+          </div>
         </div>
       </section>
       <section className="pk-sec">
         <div className="pk-wrap">
           <h2>Trusted by Indian businesses in 50+ countries</h2>
-          <div className="pk-stats">
-            {STATS.map(([n, l]) => <div key={n}><b>{n}</b><span>{l}</span></div>)}
+          <div className="pk-stats pk-reveal" ref={stats}>
+            {STATS.map(([n, l], i) => (
+              <div className="pk-stat" key={n} style={{ ['--i' as string]: i }}>
+                <span className="pk-ring" aria-hidden="true"><svg viewBox="0 0 56 56"><circle className="pk-ring-bg" cx="28" cy="28" r="25" /><circle className="pk-ring-fg" cx="28" cy="28" r="25" pathLength="100" /></svg><svg className="pk-ring-ico" viewBox="0 0 24 24">{STAT_ICONS[i]}</svg></span>
+                <CountUp value={n} /><span>{l}</span>
+              </div>
+            ))}
           </div>
-          <p>Market guides: <a className="pk-go" href="/countries/usa">USA</a> · <a className="pk-go" href="/countries/uk">UK</a> · <a className="pk-go" href="/countries/uae">UAE</a> · <a className="pk-go" href="/countries">All countries</a>. Free tools: <a className="pk-go" href="/tools/readiness-scorecard">Readiness Scorecard</a> · <a className="pk-go" href="/tools/partner-vetting-checklist">Vetting Checklist</a></p>
-          <p>Recognition: Most Promising Service Provider of the Year 2025, BC Business Connect.</p>
+          <div className="pk-more pk-reveal" ref={more}>
+            <div className="pk-chips" style={{ ['--i' as string]: 0 }}>
+              <span className="pk-k">Market guides</span>
+              <a href="/countries/usa">USA</a><a href="/countries/uk">UK</a><a href="/countries/uae">UAE</a><a href="/countries">All countries →</a>
+              <span className="pk-k">Free tools</span>
+              <a href="/tools/readiness-scorecard">Readiness Scorecard</a><a href="/tools/partner-vetting-checklist">Vetting Checklist</a><a href="/tools/export-market-selector">Export Market Selector</a>
+            </div>
+            <div className="pk-award" style={{ ['--i' as string]: 1 }}>
+              <AwardBadge />
+              <div><span className="pk-k">Recognition</span><p>Most Promising Service Provider of the Year 2025, BC Business Connect.</p></div>
+            </div>
+          </div>
         </div>
       </section>
       <section className="pk-handoff-sec">
