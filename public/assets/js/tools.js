@@ -145,14 +145,51 @@
   }
 
   // ---------- Readiness Scorecard ----------
+  // Weighted score per question (Yes 1, Partly 0.5, Not yet 0, times its weight), a percentage
+  // overall and per C, then strengths, gaps, cross-answer insights, a 90-day plan and help.
   var score = $('#scoreForm');
   if (score) {
+    var SD = JSON.parse($('#scoreData').textContent);
     var out = $('#scoreOut'), gate = $('#gateForm'), full = $('#scoreFull'), result = null, sent = false;
-    var READ = [
-      { max: 10, name: 'Foundation stage', next: 'Start with C1 and C2: a Market Entry Strategy, and a coaching session with Dr. Anil Gupta.', cta: 'See how a market entry strategy works', to: '/go-to-market/market-entry-strategy' },
-      { max: 20, name: 'Ready to search', next: 'Complete the C3 Partner Search Brief, with a short consulting engagement on pricing and channel.', cta: 'Start a partner search', to: '/tools/partner-search-brief' },
-      { max: 30, name: 'Ready to scale', next: 'Move to C4 and C5: deals, representation, warehouse sourcing and funding.', cta: 'See deals and capital', to: '/deals-capital' },
+    var BANDS = [
+      { min: 85, name: 'Ready to scale', next: 'You are ready to grow beyond a first partner: representation, a local warehouse, deals and funding are the next levers.', cta: 'See deals and capital', to: '/deals-capital' },
+      { min: 70, name: 'Ready to search', next: 'Your groundwork is in place. A partner search, with a short consulting check on pricing and channel, will turn it into introductions.', cta: 'Start a partner search', to: '/tools/partner-search-brief' },
+      { min: 40, name: 'Building readiness', next: 'Close the priority gaps above over the next 90 days, starting with strategy and pricing, then start the partner search.', cta: 'See how a market entry strategy works', to: '/go-to-market/market-entry-strategy' },
+      { min: 0, name: 'Foundation stage', next: 'Start with C1 and C2: a market entry strategy and a coaching session with Dr. Anil Gupta, so that money spent abroad is spent on the right market.', cta: 'See how a market entry strategy works', to: '/go-to-market/market-entry-strategy' },
     ];
+    var pct = function (got, max) { return max ? Math.round(got / max * 100) : 0; };
+    var status = function (p) { return p >= 75 ? 'Strong' : p >= 50 ? 'On track' : 'Needs guidance'; };
+    var cName = function (c) { return c.replace(/^C\d /, ''); };
+    var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+    var analyse = function () {
+      var a = [], qs = [], k = 0;
+      SD.forEach(function (g) {
+        g.qs.forEach(function (q) { k++; var v = Number($('[name=q' + k + ']:checked', score).value); a[k] = v; qs.push({ n: k, c: g.c, q: q, v: v, got: q.w * v / 2 }); });
+      });
+      var by = SD.map(function (g) {
+        var mine = qs.filter(function (x) { return x.c === g.c; });
+        var got = mine.reduce(function (s, x) { return s + x.got; }, 0), max = mine.reduce(function (s, x) { return s + x.q.w; }, 0);
+        return { c: g.c, p: pct(got, max) };
+      });
+      var got = qs.reduce(function (s, x) { return s + x.got; }, 0), max = qs.reduce(function (s, x) { return s + x.q.w; }, 0), p = pct(got, max);
+      var sorted = by.slice().sort(function (x, y) { return y.p - x.p; });
+      var good = qs.filter(function (x) { return x.v === 2; }).sort(function (x, y) { return y.q.w - x.q.w; });
+      var gaps = qs.filter(function (x) { return x.v < 2; }).sort(function (x, y) { return y.q.w * (2 - y.v) - x.q.w * (2 - x.v) || x.n - y.n; });
+      var C = {}; by.forEach(function (b) { C[b.c.slice(0, 2)] = b.p; });
+      var ins = [];
+      if (a[3] < 2 && a[2] < 2) ins.push('Your budget and your market owner are not both in place. Missing either is the most common reason a market entry stalls, so settle these two first.');
+      if (a[1] < 2 && (a[8] === 2 || a[7] === 2)) ins.push('You are lining up partners before the market is chosen on evidence. Confirm the market first, or months may go into partners in the wrong country.');
+      if (a[4] < 2 && a[9] === 2) ins.push('You can send prices quickly but do not yet know your full landed cost. Check the price chain before quoting, or the first order may lose money.');
+      if (a[5] < 2) ins.push('Import rules are not fully checked. A shipment held at customs can cost more than the order, so check them before samples go.');
+      if (a[10] < 2 && (a[7] === 2 || a[8] === 2)) ins.push('Partner talks may start before your terms are set. Fill in the Distributor Term Sheet first, so exclusivity and targets are not given away in the first meeting.');
+      if (a[13] < 2 && a[3] === 2) ins.push('You have a budget but not six months of runway. Phase the plan so that spending follows the first orders.');
+      if (C.C1 >= 70 && C.C2 >= 70 && C.C3 < 60) ins.push('Your strategy and pricing work is done; the bottleneck is introductions. This is where a partner search pays off fastest.');
+      if (C.C3 >= 70 && C.C4 < 50) ins.push('You can find partners, but signing and serving them is not ready yet. Agreements, logistics and payment terms decide whether a first order becomes a second.');
+      if (p >= 85) ins.push('Few businesses score this high. The opportunity now is speed: more markets, local representation and funding.');
+      return { a: a, by: by, p: p, best: sorted[0], worst: sorted[sorted.length - 1], good: good, gaps: gaps, ins: ins, band: BANDS.find(function (b) { return p >= b.min; }) };
+    };
+
     score.addEventListener('submit', function (e) {
       e.preventDefault();
       var empty = $$('.tl-q', score).filter(function (f) { return !$('input:checked', f); });
@@ -162,43 +199,69 @@
         $('input', empty[0]).focus(); empty[0].scrollIntoView({ block: 'center' }); return;
       }
       showError($('#scoreError'), '');
-      var by = $$('.tl-group', score).map(function (g) {
-        return [g.dataset.c, $$('input:checked', g).reduce(function (n, i) { return n + Number(i.value); }, 0)];
-      });
-      var total = by.reduce(function (n, x) { return n + x[1]; }, 0);
-      result = { by: by, total: total, read: READ.find(function (r) { return total <= r.max; }) };
-      $('[data-total]', out).textContent = total;
-      $('[data-reading]', out).textContent = result.read.name;
+      result = analyse();
+      $('[data-pct]', out).textContent = result.p + '%';
+      $('[data-pcttext]', out).textContent = result.p + '%';
+      $('[data-reading]', out).textContent = result.band.name;
+      $('.sc-g-fg', out).style.strokeDasharray = result.p + ' 100';
+      $('[data-summary]', out).textContent = result.best.p === result.worst.p
+        ? 'Your readiness is even across the 5Cs, at ' + result.best.p + '% in each.'
+        : 'Your strongest area is ' + cName(result.best.c) + ' at ' + result.best.p + '%. Your biggest gap is ' + cName(result.worst.c) + ' at ' + result.worst.p + '%' + (result.gaps.length ? ', and ' + result.gaps.length + ' of 15 points need attention.' : '.');
       if (sent) fill();
       score.hidden = true; reveal(out);
-      track('tool_complete', { tool_name: 'readiness_scorecard', score: total });
+      track('tool_complete', { tool_name: 'readiness_scorecard', score: result.p });
     });
+
     var fill = function () {
-      var dl = $('.tl-bars', full); dl.textContent = '';
-      result.by.forEach(function (x) {
-        var dt = document.createElement('dt'); dt.textContent = x[0];
-        var dd = document.createElement('dd'), bar = document.createElement('span'), i = document.createElement('i'), n = document.createElement('b');
-        i.style.width = (x[1] / 6 * 100) + '%'; n.textContent = x[1] + ' of 6'; bar.appendChild(i); dd.appendChild(bar); dd.appendChild(n);
-        dl.appendChild(dt); dl.appendChild(dd);
+      var r = result, bars = $('[data-bars]', full); bars.textContent = '';
+      r.by.forEach(function (b) {
+        var dt = el('dt', null, b.c), dd = el('dd'), bar = el('span'), i = el('i'), st = el('em', 'sc-st sc-' + status(b.p).replace(/ /g, '-').toLowerCase(), status(b.p));
+        i.style.width = Math.max(b.p, 2) + '%'; bar.appendChild(i); dd.append(bar, el('b', null, b.p + '%'), st); bars.append(dt, dd);
       });
-      $('[data-next]', full).textContent = result.read.next;
-      var c = $('[data-cta]', full); c.textContent = result.read.cta; c.href = result.read.to;
+      var ul = $('[data-insights]', full); ul.textContent = '';
+      r.ins.forEach(function (t) { ul.appendChild(el('li', null, t)); });
+      $('[data-insightbox]', full).hidden = !r.ins.length;
+      var good = $('[data-good]', full); good.textContent = '';
+      if (r.good.length) r.good.slice(0, 5).forEach(function (x) { var li = el('li'); li.append(el('b', null, x.q.t + '. '), document.createTextNode(x.q.good)); good.appendChild(li); });
+      else good.appendChild(el('li', null, 'No area is fully in place yet, which is normal before a first market entry. The plan below starts with the essentials.'));
+      var gaps = $('[data-gaps]', full); gaps.textContent = '';
+      if (r.gaps.length) r.gaps.slice(0, 6).forEach(function (x) {
+        var li = el('li'); li.append(el('b', null, x.q.t), el('span', 'sc-tagw', x.v === 1 ? 'Partly in place' : 'Not yet started'), el('span', 'sc-tagw sc-c', x.c), el('p', null, x.q.gap)); gaps.appendChild(li);
+      });
+      else gaps.appendChild(el('li', null, 'Nothing major. Keep the plan, the budget and the partner pipeline under monthly review.'));
+      var plan = $('[data-plan]', full); plan.textContent = '';
+      var steps = r.gaps.slice(0, 3), when = ['Days 1 to 30', 'Days 31 to 60', 'Days 61 to 90'];
+      if (!steps.length) steps = [{ q: { t: 'Add a second market', gap: 'Use what worked in the first market to shortlist the next one.' } }, { q: { t: 'Strengthen local presence', gap: 'A representative or a local warehouse shortens response and delivery times.' } }, { q: { t: 'Fund growth', gap: 'Consider co-investment or debt funding to grow faster than cash flow allows.' } }];
+      steps.forEach(function (x, i) { var li = el('li'); li.append(el('span', 'sc-when', when[i]), el('b', null, x.q.t), el('p', null, x.q.gap)); plan.appendChild(li); });
+      var help = $('[data-help]', full); help.textContent = '';
+      var seen = {}, offers = [];
+      r.gaps.forEach(function (x) { var h = x.q.help; if (!seen[h[1]]) { seen[h[1]] = { h: h, for: [] }; offers.push(seen[h[1]]); } seen[h[1]].for.push(x.q.t.toLowerCase()); });
+      if (!offers.length) offers.push({ h: ['Deals and capital', '/deals-capital'], for: ['growth beyond a first market'] });
+      offers.slice(0, 4).forEach(function (o) {
+        var a = el('a', 'sc-offer'); a.href = o.h[1]; if (/^https?:/.test(o.h[1])) { a.target = '_blank'; a.rel = 'noopener'; }
+        a.append(el('b', null, o.h[0] + ' →'), el('span', null, 'For your ' + o.for.slice(0, 3).join(', ') + '.')); help.appendChild(a);
+      });
+      $('[data-next]', full).textContent = r.band.next;
+      var c = $('[data-cta]', full); c.textContent = r.band.cta; c.href = r.band.to;
     };
+
     gate.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = badContact(gate), ge = $('#gateError'), btn = $('[type=submit]', gate);
       if (bad) { showError(ge, 'Please enter your name, a valid email and a WhatsApp number.'); bad.focus(); return; }
       showError(ge, ''); busy(btn, true);
-      var company = gate.elements.company.value.trim();
-      send(gate, {
-        service: 'Readiness Scorecard',
-        description: 'Score: ' + result.total + ' of 30 (' + result.read.name + ')\n' + result.by.map(function (x) { return x[0] + ': ' + x[1] + ' of 6'; }).join('\n') + (company ? '\nCompany: ' + company : ''),
-      }).then(function () {
+      var company = gate.elements.company.value.trim(), r = result;
+      var lines = ['Readiness: ' + r.p + '% (' + r.band.name + ')', ''].concat(r.by.map(function (b) { return b.c + ': ' + b.p + '% (' + status(b.p) + ')'; }));
+      if (r.gaps.length) lines = lines.concat(['', 'Priority gaps:'], r.gaps.slice(0, 6).map(function (x, i) { return (i + 1) + '. ' + x.q.t + ' (' + (x.v === 1 ? 'partly' : 'not yet') + ')'; }));
+      if (r.ins.length) lines = lines.concat(['', 'Insights:'], r.ins.map(function (t) { return '- ' + t; }));
+      if (company) lines.push('', 'Company: ' + company);
+      send(gate, { service: 'Readiness Scorecard', description: lines.join('\n') }).then(function () {
         sent = true; track('lead_magnet_download', { resource_name: 'readiness_scorecard' });
         fill(); gate.hidden = true; full.hidden = false;
       }).catch(function (x) { showError(ge, x.message && x.message !== 'Failed to fetch' ? x.message : FAIL); }).then(function () { busy(btn, false); });
     });
     $('[data-again]', out).addEventListener('click', function () { out.hidden = true; score.hidden = false; score.scrollIntoView({ block: 'start' }); });
+    $('[data-print]', full).addEventListener('click', function () { window.print(); });
   }
 
   // ---------- Export Market Selector ----------
