@@ -95,7 +95,7 @@ function graph(p: string) {
       identifier: { '@type': 'PropertyValue', propertyID: 'CIN', value: 'U69201DL2023PTC419127' },
       founder: { '@id': PERSON },
       parentOrganization: { '@type': 'Organization', name: 'Connect Ventures Inc.', address: 'Union City, California, USA' },
-      subOrganization: [{ '@type': 'Organization', name: 'Comply Globally', url: `${CG}/` }, { '@type': 'Organization', name: 'CV Capital' }],
+      subOrganization: [{ '@type': 'Organization', name: 'Comply Globally', url: `${CG}/` }, { '@type': 'Organization', name: 'Align Globe', url: 'https://alignglobe.com/' }, { '@type': 'Organization', name: 'Flying Advisors', url: 'https://flyingadvisors.com/' }, { '@type': 'Organization', name: 'CV Capital' }],
       address: { '@type': 'PostalAddress', streetAddress: 'B-5-A, Pole-72, Durga Park, Palam Village', addressLocality: 'New Delhi', postalCode: '110045', addressCountry: 'IN' },
       contactPoint: [
         { '@type': 'ContactPoint', contactType: 'sales', telephone: '+91-99999-81613', email: 'partners@theconnectventures.com', areaServed: 'Worldwide', availableLanguage: ['en', 'hi'] },

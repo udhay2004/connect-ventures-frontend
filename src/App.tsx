@@ -1105,10 +1105,10 @@ export default function App() {
             <div>
               <div className="footer-brand uppercase">CONNECT VENTURES</div>
               <p className="footer-desc">
-                Connect Ventures Group comprises Connect Ventures (business globalisation, TheConnectVentures.com), Comply Globally (global compliance, ComplyGlobally.com) and CV Capital (debt funding). Chairman: Dr. Anil Gupta.
+                Connect Ventures Group comprises Connect Ventures (business globalisation), Comply Globally and Align Globe (company formation and compliance), Flying Advisors (private aviation) and CV Capital (debt funding). Chairman: Dr. Anil Gupta.
               </p>
               <div className="mt-3.5 text-xs text-teal antialiased font-semibold">
-                www.theconnectventures.com · www.complyglobally.com
+                www.theconnectventures.com
               </div>
             </div>
             
@@ -1154,6 +1154,15 @@ export default function App() {
             </div>
           </div>
           
+          <div className="footer-group">
+            <div className="footer-col-title">Connect Ventures Group companies</div>
+            <div className="footer-group-grid">
+              <a className="footer-co" href="https://complyglobally.com/?utm_source=theconnectventures&utm_medium=referral&utm_campaign=footer_group" target="_blank" rel="noopener"><b>Comply Globally</b><span>Company formation, tax and compliance in 47+ countries</span><em>complyglobally.com ↗</em></a>
+              <a className="footer-co" href="https://alignglobe.com/?utm_source=theconnectventures&utm_medium=referral&utm_campaign=footer_group" target="_blank" rel="noopener"><b>Align Globe</b><span>Company set-up abroad, FEMA filings, banking and yearly compliance for Indian founders</span><em>alignglobe.com ↗</em></a>
+              <a className="footer-co" href="https://flyingadvisors.com/?utm_source=theconnectventures&utm_medium=referral&utm_campaign=footer_group" target="_blank" rel="noopener"><b>Flying Advisors</b><span>Private jet charter, empty legs and aircraft buying and selling</span><em>flyingadvisors.com ↗</em></a>
+            </div>
+          </div>
+
           <div className="footer-bottom">
             <div className="footer-copy">
               © 2026 Connect Ventures Inc. and Connect Ventures Services Pvt Ltd.
